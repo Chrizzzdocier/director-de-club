@@ -1,0 +1,39 @@
+CANCHA DE TINTA / BAJO LOS REFLECTORES — revisión 4
+Candidata privada, no es aprobación visual ni de equilibrio.
+
+Extrae TODO el ZIP. Abre reflectores_v4/ABRIR.html → Entrar a la sede → Jugar partido.
+Santos Laguna vs Cruz Azul, semilla 2703. Guarda en ranura V4 independiente.
+La carrera y motor nativo de Comunidad permanecen intactos.
+
+NOVEDADES
+- Duración objetivo de las animaciones reducida de 1530 a 920 ms por
+  unidad de recorrido calculada (40%); el tramo ordinario usa 155 en vez
+  de 250 ms. Se reduce el coste del desfase de fotogramas en el reloj visual.
+- Persecución defensiva visual: hasta dos rivales de campo cercanos pueden
+  desplazarse hacia el atacante durante remates y conducciones. No modifica
+  posiciones deportivas, posesión, balón, colisiones ni resultado.
+- Motor candidato: mayor iniciativa de remate en zona ofensiva según
+  capacidad individual y diferencial de calidad del once; ajuste de
+  dispersión en finalizaciones muy próximas sin presión. NO garantiza
+  goles ni que el favorito tenga más tiros siempre.
+- Sustituciones: ventana dedicada con camisetas, posición, condición,
+  nota de partido, nivel del suplente y semáforo de compatibilidad.
+  No decide por el usuario. Sigue la regla de tres cambios del motor actual.
+- Cifras: comparativas con barras en directo, descanso y final.
+  Posesión estimada por acciones controladas, no por tiempo efectivo.
+  El resto refleja eventos del motor; no son estadísticas profesionales.
+- Narración escrita: Lucía y Mateo son voces ficticias; sus frases se
+  construyen con eventos y contexto disponible, no con resultados futuros.
+- Grada: iluminaciones sectoriales y aficionados/rectángulos en movimiento
+  durante el gol, además de la celebración y malla heredadas.
+- Instrucción de auditoría integral para DOT en documentacion.
+
+PRUEBAS
+revision4.json: cinco encuentros del motor ejecutados mediante Node.
+67 remates, 35 desde 18m o más, ocho goles seleccionados para mostrarse;
+las muestras de Toluca y Juárez no prueban aún equilibrio sistemático.
+El motor nativo no se alteró. El candidato sí cambia decisiones y resultados.
+No hay navegador local funcional: no se midieron FPS ni se probaron los
+clics del banquillo ni el aspecto de las nuevas animaciones en vivo.
+Evidencias anteriores se conservaron identificadas como R3, no R4.
+No se publicó ni se gastó.
