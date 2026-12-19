@@ -1,0 +1,53 @@
+{
+  "R6": {
+    "finished": 5,
+    "shots": 81,
+    "goals": 23,
+    "close": 0,
+    "clear": 9,
+    "clearGoals": 4,
+    "avgRange": 24.31,
+    "goalsShown": 23,
+    "labels": [
+      "vaselina",
+      "centro-cabeza",
+      "distancia",
+      "filtrado",
+      "colocado",
+      "desborde",
+      "corner",
+      "potencia",
+      "segunda",
+      "mano",
+      "frontal",
+      "pared"
+    ]
+  },
+  "R7": {
+    "finished": 5,
+    "shots": 66,
+    "goals": 26,
+    "close": 3,
+    "clear": 13,
+    "clearGoals": 4,
+    "avgRange": 20.66,
+    "goalsShown": 26,
+    "labels": [
+      "pared",
+      "vaselina",
+      "centro-cabeza",
+      "distancia",
+      "filtrado",
+      "colocado",
+      "cruzado",
+      "corner",
+      "mano",
+      "desborde",
+      "pase-atras",
+      "potencia",
+      "segunda",
+      "contra",
+      "frontal"
+    ]
+  }
+}

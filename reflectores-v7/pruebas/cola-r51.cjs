@@ -1,0 +1,20 @@
+const assert=require('node:assert/strict');
+global.window=global;global.document={addEventListener(){}};
+require('../datos/catalogo05.js');require('../integracion/motor-demo.js');require('../estadio.js');
+const E=Comunidad05,{state}=E.crear(CTCatalog05,'ligamx-santos-laguna',{seed:2703,identity:'documentada'}),day=E.abrir(state),m=day.focus.m,t=m.teams.home;
+const out=t.xi.slice(1,4),ins=t.players.filter(p=>!t.xi.includes(p.id)&&p.role!=='GK').slice(0,3).map(p=>p.id);
+for(let i=0;i<3;i++){E.ordenar(day,'subR51add',[out[i],ins[i]]);}
+assert.equal(m.teams.home.used,0);assert.equal(m.league.subQueueR51.length,2);
+assert.throws(()=>E.ordenar(day,'subR51add',[out[0],ins[1]]));
+const ui=EstadioDemo.bench(m,{remaining:3,ability:()=>70,compat:()=> 'natural'});
+assert.match(ui,/0 disponibles · 3 preparados/);assert.match(ui,/Cancelar preparados/);
+const rec=E.recuperar(E.guardar({state,day}));
+assert.equal(rec.day.focus.m.league.subQueueR51.length,2);
+let i=0;while(m.teams.home.used!==3&&i++<100)E.avanzar(state,day);
+assert.equal(m.teams.home.used,3);assert(m.teams.home.xi.includes(ins[0]));assert(m.teams.home.xi.includes(ins[1]));assert(m.teams.home.xi.includes(ins[2]));
+const rr=rec.day.focus.m;while(rr.teams.home.used!==3)E.avanzar(rec.state,rec.day);
+assert.deepEqual(rr.teams.home.xi,m.teams.home.xi);assert.deepEqual(rr.score,m.score);
+const {state:other}=E.crear(CTCatalog05,'ligamx-santos-laguna',{seed:2703,identity:'documentada'}),d2=E.abrir(other);
+E.ordenar(d2,'subR51add',[out[0],ins[0]]);E.ordenar(d2,'subR51add',[out[1],ins[1]]);E.ordenar(d2,'subR51cancel',null);
+assert.equal(d2.focus.m.pendingSub,null);assert.equal(d2.focus.m.league.subQueueR51.length,0);
+console.log('3 cambios en cola, límite, cancelación, recuperación CT05 y ejecución verificados');

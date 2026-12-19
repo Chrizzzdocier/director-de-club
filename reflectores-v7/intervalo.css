@@ -1,0 +1,154 @@
+/* Bajo los reflectores: dressing-room interval, full-time board and club papers. */
+#host04{
+ --int-bg:#101923;--int-paper:#f5eddd;--int-lime:#cef371;--int-forest:#235447;
+ --int-away:#8ebdff;--int-fog:#bbcad0;--int-line:#3b4f58;--int-board:#192832;
+}
+#host04[data-half27] :is(.cmp42-score,.cmp42-pitch,#assistant27-live,.match27-dock,.cmp42-kicker,#cmp42-control,#cmp42-event){display:none!important}
+#host04[data-half27][data-match27] #halftime27.intervalo{
+ width:100%;margin:0 auto;padding:0;border:0;border-radius:0;background:transparent;color:var(--int-paper);text-align:left;
+}
+#host04 .intervalo-feature,#host04 .intervalo-result .result27-hero{
+ position:relative;display:grid;isolation:isolate;overflow:hidden;
+ min-height:clamp(220px,44vh,440px);padding:clamp(1rem,3.5vw,2.25rem);
+ background:var(--int-board);border:1px solid var(--int-line);border-radius:2px 20px 2px 20px;
+ box-shadow:inset 0 0 0 5px #20334055;
+}
+#host04 .intervalo-stadium{position:absolute;z-index:-1;inset:0;pointer-events:none;overflow:hidden}
+#host04 .intervalo-stadium>svg{display:block;width:100%;height:100%;object-position:var(--scene-frame,50% 54%)}
+#host04 .intervalo-stadium::after{
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(180deg,#101923b8 0%,transparent 39%,transparent 54%,#0e1721da 100%);
+}
+#host04 .intervalo-banner{align-self:start;justify-self:start;border-left:4px solid var(--int-lime);padding:.35rem .55rem;max-width:100%;background:#101923df;}
+#host04 .intervalo-banner .match27-eye,#host04 .intervalo-result .result27-status>span{
+ margin:0!important;font-size:.65rem;line-height:1.25;letter-spacing:.18em;text-transform:uppercase;color:var(--int-lime);font-weight:800;
+}
+#host04 .intervalo-banner h2,#host04 .intervalo-result .result27-status h2{
+ margin:.25rem 0 0!important;line-height:.93;font-family:Impact,'Arial Narrow',system-ui,sans-serif;
+ font-size:clamp(1.8rem,5.8vw,4.4rem)!important;text-transform:uppercase;letter-spacing:.025em;color:var(--int-paper);
+}
+#host04 .intervalo-board{align-self:end;justify-self:center;width:min(720px,100%);min-width:0}
+#host04[data-match27] #halftime27 .intervalo-goals{
+ display:flex;flex-wrap:wrap;justify-content:center;gap:.15rem .75rem;padding:.25rem .35rem;margin:0;background:#101923ed;border-bottom:1px solid #668074;font-size:.74rem;line-height:1.15;
+}
+#host04[data-match27] #halftime27 .intervalo-goals li{display:inline-flex;align-items:baseline;gap:.25rem;min-width:0;padding:.2rem .12rem;color:var(--int-fog)}
+#host04 .intervalo-goals time{color:var(--int-lime);font-weight:800}
+#host04 .intervalo-scoreline{
+ align-self:end;justify-self:center;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+ align-items:center;gap:clamp(.45rem,3vw,2rem);max-width:100%;width:min(720px,100%);
+ padding:clamp(.55rem,2vw,1.35rem);margin-top:clamp(1.2rem,5vh,3rem);
+ background:#101923ed;border-top:2px solid #bddd90;border-bottom:1px solid #668074;
+}
+#host04 .intervalo-scoreline>strong{
+ font:800 clamp(1.65rem,7vw,5.1rem)/.92 Impact,'Arial Narrow',system-ui,sans-serif;white-space:nowrap;
+ color:var(--int-paper);letter-spacing:.03em;font-variant-numeric:tabular-nums
+}
+#host04 .intervalo-team{--clubHue:var(--int-lime);display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;min-width:0}
+#host04 .intervalo-team[data-side=visita]{--clubHue:var(--int-away);justify-content:flex-end;text-align:right;flex-direction:row-reverse}
+#host04 .intervalo-crest{
+ display:grid;place-content:center;flex:0 0 clamp(26px,6vw,58px);aspect-ratio:1;max-width:100%;font:bold clamp(.53rem,1.9vw,1.03rem)/1 system-ui;
+ color:var(--clubHue);background:color-mix(in srgb,var(--clubHue) 22%,#12222c);border:1px solid var(--clubHue);clip-path:polygon(0 0,100% 0,100% 77%,50% 100%,0 77%);
+}
+#host04 .intervalo-club{font-size:clamp(.68rem,2vw,1.12rem);font-weight:850;line-height:1.12;overflow-wrap:anywhere}
+#host04 .intervalo-actions{
+ display:grid;grid-template-columns:repeat(2,minmax(0,auto)) minmax(0,1fr);gap:.45rem;
+ align-items:stretch;padding:.62rem 0 .8rem;margin:0;
+}
+#host04[data-match27] #halftime27 .intervalo-actions button{
+ min-width:44px;min-height:44px;line-height:1.15;border-radius:2px 10px 2px 10px;color:var(--int-paper);background:var(--int-board);border:1px solid var(--int-line);font-weight:750;padding:.65rem clamp(.35rem,2.5vw,1.25rem);
+}
+#host04[data-match27] #halftime27 .intervalo-actions .primary{
+ justify-self:end;background:var(--int-lime);border-color:var(--int-lime);color:#142118;
+}
+#host04 .intervalo-body{display:grid;grid-template-columns:1.1fr 1fr;gap:.75rem;}
+#host04 .intervalo-sheet,#host04 .intervalo-result .result27-surface{
+ min-width:0;background:var(--int-board);color:var(--int-paper);border:1px solid var(--int-line);border-top:3px solid var(--int-forest);border-radius:0 12px 1px 1px;padding:.85rem 1rem;
+}
+#host04 .intervalo-sheet h3,#host04 .intervalo-result .result27-surface h3{
+ margin:0 0 .55rem;color:var(--int-paper);font:800 clamp(1rem,2.5vw,1.35rem)/1 'Arial Narrow',system-ui;letter-spacing:.02em;
+}
+#host04 .intervalo-sheet p{margin:.45rem 0;line-height:1.45;color:var(--int-fog);}
+#host04 .intervalo-sheet .match27-halfstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));margin:.4rem 0 .7rem;gap:.3rem;text-align:left}
+#host04 .intervalo-sheet .match27-halfstats span{
+ display:flex;flex-direction:column;gap:.25rem;font-size:.72rem;color:var(--int-fog);background:#101923b0;border:1px solid #3b4f5877;min-width:0;padding:.45rem .35rem;line-height:1.15;
+}
+#host04 .intervalo-sheet .match27-halfstats b{color:var(--int-paper);font-size:clamp(.9rem,2.4vw,1.28rem)}
+#host04 .intervalo-standing{display:grid;gap:.25rem;padding-top:.55rem;border-top:1px solid var(--int-line);}
+#host04 .intervalo-standing span{font-size:.73rem;color:var(--int-fog);}
+#host04 .intervalo-standing strong{color:var(--int-lime);}
+#host04 .intervalo-sheet details{border-top:1px solid var(--int-line);padding-top:.5rem;font-size:.87rem;}
+#host04 .intervalo-sheet details li{grid-template-columns:minmax(0,1fr) 3.5rem 2.5rem;}
+#host04[data-match27] #halftime27 .intervalo-technical li{display:block;border-left:2px solid var(--int-lime);padding:.35rem .55rem;margin:.35rem 0;line-height:1.4;color:var(--int-fog)}
+#host04 .intervalo-result .result27-hero{
+ min-height:clamp(245px,48vh,470px);background:var(--int-board);text-align:left;align-items:end;
+}
+#host04 .intervalo-result .result27-status{
+ align-self:start;justify-self:start;margin:0;padding:.35rem .55rem;background:#101923df;
+ border-left:4px solid var(--int-lime);text-align:left;
+}
+#host04 .intervalo-result .after27-score{
+ align-self:end;background:#101923ed;width:min(820px,100%);
+ padding:clamp(.52rem,1.4vw,1.05rem);border-top:2px solid #bddd90;margin:.8rem auto .2rem;color:var(--int-paper);
+}
+#host04 .intervalo-result .result27-numbers strong{color:var(--int-paper)!important;text-shadow:none!important;}
+#host04 .intervalo-result .result27-team>strong{color:var(--int-paper)}
+#host04 .intervalo-result .result27-team:last-child>i{color:var(--int-away)}
+#host04 .intervalo-result .result27-watch{min-height:44px;background:var(--int-lime);color:#152019;border:0;border-radius:2px 10px 2px 10px;}
+#host04 .intervalo-result .result27-impact{color:var(--int-paper);border-top:1px solid var(--int-line)}
+#host04 .intervalo-result .result27-head,#host04 .intervalo-result .result27-next{background:var(--int-bg);color:var(--int-paper)}
+#host04 .intervalo-result .result27-next button{min-height:44px;background:var(--int-lime);color:#152019}
+#host04 .intervalo-office-head{
+ grid-column:1/-1;display:grid;grid-template-columns:minmax(85px,22%) minmax(0,1fr);gap:clamp(.8rem,2.8vw,2.25rem);align-items:center;
+ margin:.5rem 0 1rem;padding:clamp(.8rem,2vw,1.5rem);background:var(--int-paper);color:var(--int-bg);
+ border-left:6px solid var(--int-lime);border-radius:1px 18px 1px 1px;
+ background-image:linear-gradient(107deg,transparent 80%,#647e6d14 80%,#647e6d14 84%,transparent 84%,transparent 88%,#647e6d17 88%,#647e6d17 94%,transparent 94%);
+}
+#host04 .intervalo-office-rail{display:flex;align-items:center;gap:.4rem;text-transform:uppercase;color:#2a5146;font-size:clamp(.57rem,1.4vw,.74rem);font-weight:800;line-height:1.15;letter-spacing:.10em;border-right:1px solid #c6cbb0;padding-right:.5rem}
+#host04 .intervalo-office-no{font:800 clamp(1.3rem,5vw,2.8rem)/.9 Impact,'Arial Narrow',system-ui;}
+#host04 .intervalo-office-copy h2{margin:0;font:800 clamp(1.55rem,5vw,3rem)/.94 Impact,'Arial Narrow',system-ui;color:#101923;text-transform:uppercase;}
+#host04 .intervalo-office-copy p{margin:.4rem 0 0;color:#334c44;font-size:clamp(.72rem,2.1vw,.95rem);}
+#host04 .intervalo-office>h3{display:none;}
+#host04 .intervalo-office :is(.art45-window,.art45-balance,.art45-deals,.art45-scout,.comp62-board,.club79, .inbox62){
+ border-color:var(--int-line);border-radius:2px 12px 2px 2px;background-color:var(--int-board);
+}
+#host04 .intervalo-office :is(.art45-section-title,.art45-offer-head){border-color:var(--int-line);}
+#host04 .intervalo :is(button,summary):focus-visible,#host04 .intervalo-result :is(button,summary):focus-visible,#host04 .intervalo-office :is(button,summary):focus-visible{outline:3px solid var(--int-away);outline-offset:3px}
+@media(max-width:570px){
+ #host04 .intervalo-body{grid-template-columns:1fr;gap:.55rem}
+ #host04 .intervalo-feature{min-height:clamp(215px,39vh,310px);padding:.65rem}
+ #host04 .intervalo-stadium>svg{position:absolute;left:0;top:50%;transform:translateY(-50%);width:100%;height:auto;aspect-ratio:1200/690;}
+ #host04 .intervalo-banner{padding:.3rem .42rem}
+ #host04 .intervalo-team{gap:.24rem;flex-flow:column;align-items:center;text-align:center;}
+ #host04 .intervalo-team[data-side=visita]{flex-direction:column;justify-content:center;text-align:center;}
+ #host04 .intervalo-crest{width:27px;flex-basis:auto}
+ #host04 .intervalo-actions .primary{width:100%}
+ #host04 .intervalo-result .result27-hero{min-height:clamp(230px,43vh,340px);padding:.65rem}
+ #host04 .intervalo-office-head{margin:.45rem 0 .75rem;padding:.7rem .55rem;}
+}
+@media(max-width:345px){
+ #host04 .intervalo-actions{gap:.25rem}
+ #host04[data-match27] #halftime27 .intervalo-actions button{padding:.47rem .25rem;font-size:.67rem}
+ #host04 .intervalo-sheet{padding:.6rem}
+ #host04 .intervalo-office-head{grid-template-columns:68px minmax(0,1fr);gap:.55rem}
+}
+@media(prefers-reduced-motion:reduce){
+ #host04 .intervalo *,#host04 .intervalo-result *,#host04 .intervalo-office *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
+/* R5 · Marcador de la misma señal visual en descanso y resultado. */
+#host04 :is(.intervalo-feature,.intervalo-result .result27-hero){border-color:#58766d;border-radius:3px 14px 3px 14px}
+#host04 :is(.intervalo-banner,.intervalo-result .result27-status){background:#101923f2;border-radius:2px 8px 2px 8px}
+#host04 :is(.intervalo-scoreline,.intervalo-result .after27-score){border-radius:3px 9px 3px 9px;border-color:#9ac587}
+#host04 :is(.intervalo-stats,.ct-final-stats) .ct-comparison{
+ padding:.45rem 0;gap:.85rem;min-width:0;max-width:none;
+}
+#host04 :is(.intervalo-stats,.ct-final-stats) .ct-stat>div>span{font-size:.78rem;line-height:1.13}
+#host04 :is(.intervalo-stats,.ct-final-stats) .ct-stat>i{height:7px}
+#host04 .intervalo-result .ct-final-stats{margin:.8rem 0}
+#host04 .intervalo-sheet summary,
+#host04 .intervalo-result :is(button,summary){min-inline-size:44px;min-block-size:44px}
+#host04 .intervalo-sheet summary{align-content:center}
+@media(max-width:400px){
+ #host04 .intervalo-result :is(.after27-score,.intervalo-scoreline){gap:.38rem}
+ #host04 .intervalo-result .result27-team>strong{font-size:.77rem;overflow-wrap:anywhere}
+}
