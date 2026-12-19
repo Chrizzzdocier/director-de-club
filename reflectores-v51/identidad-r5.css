@@ -1,0 +1,134 @@
+/* R5 · Programa de partido. Presentación solamente; no modifica la simulación. */
+:root{
+ --r5-void:#0d161b;--r5-stand:#15262d;--r5-pitch:#295a43;--r5-ink:#121c1a;
+ --r5-paper:#fbf4e6;--r5-lime:#d5fa80;--r5-muted:#c2d1ce;--r5-rule:#829a963f;
+ --r5-away:#a8c7f4;--r5-warm:#ffd6a4;--r5-card:#203239;
+ --r5-body:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+ --r5-head:"Avenir Next","Segoe UI",system-ui,sans-serif;
+ --r5-shadow:0 12px 24px #040c1260;
+}
+html{background:var(--r5-void)}
+body{font-family:var(--r5-body)}
+.cttop,.ctfooter{max-width:1320px;padding-inline:clamp(12px,3vw,40px)}
+.cttop{gap:12px;min-height:62px;border-block-end:1px solid var(--r5-rule)}
+.cttop strong{font-size:clamp(15px,2.1vw,20px);letter-spacing:-.035em}
+.cttop small{color:var(--r5-muted);font-size:11px}
+.cttop>span{width:37px;height:38px;background:var(--r5-lime);border-radius:5px 5px 12px 12px;transform:skewX(-6deg)}
+.ctfooter{padding-block:14px;color:var(--r5-muted);font-size:12px}
+#lanzador.est-launch{background:var(--r5-void);padding:0;min-height:min(72svh,700px);border-block-end:5px solid var(--r5-lime)}
+#lanzador.est-launch::after{content:"";position:absolute;inset:auto 0 0;pointer-events:none;z-index:-1;height:7px;background:repeating-linear-gradient(126deg,#1e4238 0 7px,#58765b 7px 8px,#1e4238 8px 14px)}
+#lanzador #portada{padding:clamp(22px,5.2vw,74px) clamp(14px,5.2vw,74px);border-radius:0;overflow:visible;max-width:calc(100% - 6px);background:linear-gradient(90deg,#0d161b 20%,#0d161bf1 64%,transparent)}
+#lanzador #portada h1{font:950 clamp(3.45rem,10vw,8.2rem)/.86 var(--r5-head);letter-spacing:-.081em;margin:.15em 0 .18em;color:var(--r5-paper)}
+#lanzador #portada h1 em{color:var(--r5-lime)}
+#lanzador #portada .eyebrow{color:var(--r5-warm);font-size:clamp(10px,1.4vw,12px);letter-spacing:.16em;line-height:1.3}
+#lanzador #portada .primary04{margin-top:18px;min-height:52px;padding:0 16px;border-radius:8px 8px 18px 8px;background:var(--r5-lime);color:var(--r5-ink);font-weight:850;box-shadow:0 4px 0 #648250}
+#lanzador .ct-local-copies{font-size:13px;margin-top:13px;color:var(--r5-muted)}
+#lanzador .ct-local-copies>summary{font-size:13px;color:var(--r5-muted);max-width:max-content}
+#lanzador .ct-local-copies[open]>summary{color:var(--r5-lime)}
+#lanzador .est-launch-foot{margin-top:12px;color:var(--r5-muted);font-size:12px}
+#lanzador #launch-art{opacity:.92;inset:-7% -14% -7% 0;pointer-events:none}
+#lanzador:has(#seleccion:not([hidden])){display:block;overflow:visible}
+#lanzador:has(#seleccion:not([hidden])) #launch-art{display:none}
+#seleccion{padding:clamp(12px,3.2vw,40px);color:var(--r5-paper)}
+#seleccion h2,.estadio27-sede .hub45 h2{font-family:var(--r5-head);font-weight:900;letter-spacing:-.04em}
+#seleccion .controlhead{margin-block:0 12px}
+#seleccion .ident-tabs{margin-block:0 10px;padding-block:10px}
+#lanzador #seleccion .segments button{background:var(--r5-stand);border-color:var(--r5-rule);color:var(--r5-paper)}
+#lanzador #seleccion .segments button[aria-pressed=true]{background:var(--r5-lime);color:var(--r5-ink);border-color:var(--r5-lime)}
+#lanzador #clubes04{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:8px 0 14px}
+#lanzador #clubes04 button{display:flex;align-items:center;min-width:0;min-height:98px;gap:9px;padding:10px;text-align:left;
+ background:linear-gradient(145deg,#243d41,#18282f 70%);
+ border:1px solid var(--r5-rule);border-block-end:3px solid #63877870;
+ border-radius:9px 9px 20px 9px;color:var(--r5-paper);overflow-wrap:anywhere;font-size:14px;font-weight:800}
+#lanzador #clubes04 button.selected{background:#304839;border-color:var(--r5-lime);box-shadow:inset 0 -2px var(--r5-lime);color:var(--r5-paper)}
+#clubes04 small{color:var(--r5-muted);display:block;font-size:11px;margin-top:3px}
+#clubes04 svg{width:clamp(31px,4vw,54px);height:auto;flex-shrink:0;filter:drop-shadow(0 2px 3px #08181b)}
+#ficha04 .ficha{padding:clamp(14px,3vw,32px);border:0;border-inline-start:4px solid var(--r5-lime);border-radius:10px 10px 24px 10px;background:linear-gradient(145deg,#203639,#16272e);box-shadow:var(--r5-shadow)}
+#ficha04 .ficha-head{gap:12px}#ficha04 .ficha-head h3{font-size:clamp(20px,3.2vw,34px);font-weight:900;letter-spacing:-.045em}
+#ficha04 .ficha-head button{background:var(--r5-lime);color:var(--r5-ink);min-height:48px}
+#ficha04 .roster summary{font-size:13px}
+#ficha04 .roster details[open]{padding-inline:8px;border-inline-start:2px solid var(--r5-lime)}
+#formato04{font-size:13px;color:var(--r5-muted)}
+.estadio27-sede .hub45{
+ --ref-paper:var(--r5-paper);--ref-lime:var(--r5-lime);--ref-coal:var(--r5-void);
+ gap:10px;padding:12px!important;background:transparent!important
+}
+.estadio27-sede .hub45-mast{border-radius:10px 10px 26px 10px!important;box-shadow:var(--r5-shadow)}
+.estadio27-sede .hub45 .hub45-match{
+ background:linear-gradient(145deg,#253f42,#192b32 70%)!important;border-radius:10px 10px 26px 10px!important;
+ border-top:4px solid var(--r5-away)!important;box-shadow:var(--r5-shadow)
+}
+.estadio27-sede .hub45 .hub45-actions :is(.hub45-primary,[data-live42=kickoff]){min-height:52px;border-radius:8px 8px 18px 8px!important}
+.estadio27-sede .hub45-mast .reflector-venue{color:var(--r5-paper);text-shadow:0 1px 3px #0d161b}
+.estadio27-sede .reflector-pulse{gap:1px;background:var(--r5-rule);border-radius:9px;overflow:hidden}
+.estadio27-sede .reflector-pulse article{border-radius:0;background:#20333b;padding:8px clamp(5px,1.4vw,15px)}
+.estadio27-sede .reflector-pulse article small{font-size:clamp(10px,1.1vw,13px);color:var(--r5-muted)}
+.estadio27-sede .reflector-pulse article strong{font-size:clamp(13px,1.8vw,20px);font-variant-numeric:tabular-nums;color:var(--r5-lime);overflow-wrap:anywhere}
+.estadio27-sede .reflector-players h3{font-size:15px;letter-spacing:-.025em}
+.estadio27-sede .reflector-players article{background:#1b2c33;border-inline-start:2px solid var(--r5-rule);border-radius:5px 5px 16px 5px}
+.estadio27-sede .reflector-dock :is(button,summary){min-height:48px;min-width:44px}
+#lanzador :is(button,summary,a),.estadio27-sede :is(.hub45,.reflector-dock) :is(button,summary,a){touch-action:manipulation}
+#lanzador :is(button,summary,a):focus-visible,.estadio27-sede :is(.hub45,.reflector-dock) :is(button,summary,a):focus-visible{outline:3px solid var(--r5-warm);outline-offset:2px}
+#lanzador button:disabled,.estadio27-sede :is(.hub45,.reflector-dock) button:disabled{opacity:.56;cursor:not-allowed;box-shadow:none!important}
+#lanzador button:not(:disabled):active,.estadio27-sede :is(.hub45,.reflector-dock) button:not(:disabled):active{box-shadow:inset 0 0 0 2px currentColor!important}
+@media(hover:hover){#lanzador button:not(:disabled):hover,.estadio27-sede :is(.hub45,.reflector-dock) button:not(:disabled):hover{filter:brightness(1.12)}}
+@media(max-width:1100px){#lanzador #clubes04{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:795px){#lanzador #clubes04{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:680px){
+ #lanzador #portada{background:linear-gradient(0deg,#0d161b 22%,#0d161bee 64%,#0d161b2a 100%);width:100%;max-width:none;padding-top:clamp(94px,31vw,174px)}
+ #lanzador #launch-art{inset:-27% -20% 18% -20%}
+ #lanzador.est-launch{min-height:unset}
+}
+@media(max-width:520px){
+ #lanzador #clubes04{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #lanzador #clubes04 button{font-size:12px;min-height:78px;padding:8px;gap:7px}
+ .estadio27-sede .hub45{padding:8px!important}
+ #ficha04 .ficha-head .primary04{flex:0 0 100%;justify-content:center}
+}
+@media(prefers-reduced-motion:no-preference){
+ #lanzador button,.estadio27-sede :is(.hub45,.reflector-dock) button{transition:background-color 135ms ease-out,border-color 135ms ease-out,box-shadow 135ms ease-out}
+}
+
+/* Secuencia de cambios en pantalla estrecha: una lista a la vez. */
+.ct-bench-window .ct-other-starter{min-height:44px;font-size:.76rem;padding:.25rem .6rem;margin:.15rem 0 .32rem}
+@media(max-width:640px){
+ .ct-bench-window[data-pick-step=out] .ct-bench-in,.ct-bench-window[data-pick-step=in] .ct-bench-out{display:none}
+ #host04 .ct-bench-window .ct-bench-grid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:no-preference){
+ .est-live [data-celebrate=keeper] .kit{animation:ct-keeper-reaction .45s ease-out both;transform-origin:center;transform-box:fill-box}
+ @keyframes ct-keeper-reaction{35%{opacity:.64;transform:scale(.93)}to{opacity:1;transform:scale(1)}}
+}
+/* Cambiar de escenario, no añadir otro bloque debajo de la portada. */
+#lanzador.est-picking #portada{display:none}
+#seleccion .ct-picker-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px}
+#seleccion .ct-picker-top h2{font-size:clamp(25px,4.5vw,52px);line-height:1.02;margin-top:4px}
+#seleccion .ct-picker-top>div{min-width:0}
+#seleccion .ct-picker-top>button{flex:0 0 auto}
+#seleccion .ct-leagues{margin-bottom:6px}
+#lanzador #portada .ct-picker-trigger{margin:8px 0 0 5px;background:#1e323a;border-color:var(--r5-rule);color:var(--r5-paper);font-size:13px;border-radius:7px;vertical-align:bottom}
+@media(max-width:480px){#lanzador #portada .ct-picker-trigger{display:flex;width:max-content;margin:8px 0 0}}
+
+/* No rasterizar el estadio a través del muelle fijo; anima grupos de grada. */
+#host04.est-live .match27-dock{backdrop-filter:none;-webkit-backdrop-filter:none;background:#152329}
+.est-live[data-est-goal=home] .ct-fan-surge.home,.est-live[data-est-goal=away] .ct-fan-surge.away{filter:none}
+.est-live[data-est-goal=home] .ct-fan-surge.home rect,.est-live[data-est-goal=away] .ct-fan-surge.away rect{animation:none}
+.est-live[data-est-goal=home] .ct-fan-surge.home .ct-fan-row,.est-live[data-est-goal=away] .ct-fan-surge.away .ct-fan-row{animation:ct-fan-jump .46s ease-in-out 3 alternate;animation-delay:var(--band-delay)}
+.est-live[data-est-paused=true] .ct-fan-row{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){.est-live .ct-fan-row{animation:none!important}}
+
+/* R5.1: stadium pixels are independent of the moving SVG. No expensive animated blur. */
+#host04.est-live #cmp42-pitch[data-field27]{filter:none!important;transition:none!important}
+#host04.est-live[data-flow70=true] #cmp42-pitch[data-field27]{opacity:.43;transition:none!important}
+#host04.est-live #cmp42-pitch #ball-marker{filter:none!important}
+.ct-neon-rail{opacity:0;fill:none;stroke-linecap:round;pointer-events:none}
+.est-live[data-est-goal=home] .ct-neon-rail.home,.est-live[data-est-goal=away] .ct-neon-rail.away{animation:ct-rail-r51 .65s ease-in-out infinite alternate;opacity:1}
+@keyframes ct-rail-r51{from{opacity:.72}to{opacity:1}}
+.est-live[data-est-goal=home] .est-crowd-glow .home,.est-live[data-est-goal=away] .est-crowd-glow .away{filter:none!important;stroke:none;animation:ct-neon-r51 .62s ease-in-out infinite alternate}
+@keyframes ct-neon-r51{from{opacity:.25}to{opacity:.52}}
+.est-live[data-est-goal=home] .ct-fan-surge.home .ct-fan-row,.est-live[data-est-goal=away] .ct-fan-surge.away .ct-fan-row{animation:ct-jump-r51 .37s ease-in-out infinite alternate;animation-delay:var(--band-delay)}
+@keyframes ct-jump-r51{from{transform:translateY(2px);opacity:.8}to{transform:translateY(-9px);opacity:1}}
+.est-live[data-est-paused=true] .ct-neon-rail,.est-live[data-est-paused=true] .ct-fan-row{animation-play-state:paused!important}
+.ct-queued-sub{display:flex;flex-wrap:wrap;gap:5px 12px;background:#183f35;border-bottom:1px solid #458a65;padding:8px 14px;color:#caffdf;font-size:.78rem;flex:none}
+.ct-queued-sub span{font-weight:800}.ct-queued-sub small{flex-basis:100%;color:#bbd8cc}
+@media(prefers-reduced-motion:reduce){.est-live[data-est-goal=home] .ct-neon-rail.home,.est-live[data-est-goal=away] .ct-neon-rail.away{opacity:1;animation:none!important}}
