@@ -1,0 +1,124 @@
+.estadio27-sede {
+ --ref-coal:#101923;--ref-paper:#f5eddd;--ref-lime:#cef371;
+ --ref-muted:#b8c7c1;--ref-guest:#8cb9f8;--ref-green:#1d4032;
+ --ref-rule:#ffffff22;color:var(--ref-paper);
+}
+.estadio27-sede :is(.hub45,.squad45a,.prep45a,.hub45-subhead,.hub45-desk[data-area45="squad"]) {color:var(--ref-paper)}
+.estadio27-sede .hub45 {
+ display:grid!important;grid-template-columns:minmax(0,1.45fr) minmax(15rem,.7fr);gap:clamp(.65rem,2vw,1.3rem);
+ max-width:76rem!important;margin-inline:auto;min-width:0;padding:clamp(.55rem,2vw,1.1rem)!important;
+ background:var(--ref-coal)!important;border:0!important;border-radius:1.35rem;
+}
+.estadio27-sede .hub45-mast {
+ position:relative!important;display:flex!important;flex-wrap:nowrap;align-items:flex-end;isolation:isolate;min-height:clamp(16rem,32vw,28rem);
+ padding:clamp(.9rem,3vw,2.2rem)!important;margin:0!important;gap:clamp(.75rem,2vw,1.4rem);overflow:hidden;border:0!important;
+ background:#102321!important;border-radius:1rem!important;color:var(--ref-paper)!important;
+}
+.estadio27-sede .hub45-mast > :is(.ink46-stadium,.shell27-art,[aria-hidden=true]:not(.reflector-sky)){display:none}
+.estadio27-sede .hub45-mast > .reflector-sky {
+ display:block!important;position:absolute!important;inset:0;width:100%;height:100%;max-width:none!important;z-index:-2;pointer-events:none;
+}
+.estadio27-sede .hub45-mast::before{display:none!important}
+.estadio27-sede .hub45-mast::after{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:linear-gradient(0deg,#0c151ff5 0%,#0c151fa8 30%,#0c151f00 72%),linear-gradient(90deg,#06100e44,transparent 70%);
+}
+.estadio27-sede .reflector-edition {
+ position:absolute;top:1rem;left:clamp(.9rem,3vw,2.2rem);padding:.37rem .6rem;
+ font-size:.68rem;font-weight:900;letter-spacing:.15em;background:var(--ref-lime);color:var(--ref-coal);border-radius:.28rem;
+}
+.estadio27-sede .hub45-mast > div {min-width:0;max-width:100%}
+.estadio27-sede .hub45-mast #hub45-title{
+ text-wrap:balance;margin:.18rem 0 .4rem!important;font-size:clamp(2rem,5.4vw,5rem)!important;line-height:.9!important;
+ font-weight:950;letter-spacing:-.055em;text-transform:uppercase;color:var(--ref-paper)!important;
+}
+.estadio27-sede .hub45-mast .hub45-eyebrow {color:var(--ref-lime)!important;font-weight:800}
+.estadio27-sede .hub45-mast .hub45-location {color:var(--ref-muted)!important}
+.estadio27-sede .hub45 .hub45-match{
+ display:flex!important;flex-direction:column;justify-content:center;gap:.65rem;border:0!important;
+ padding:clamp(.8rem,2.3vw,1.65rem)!important;background:linear-gradient(150deg,#233a39,#15282c)!important;
+ border-radius:1rem!important;min-width:0;margin:0!important;
+}
+.estadio27-sede .hub45 .hub45-fixture {
+ background:none!important;border:0!important;box-shadow:none!important;display:flex!important;align-items:center;
+ gap:.75rem;padding:0 0 .95rem!important;margin:0!important;border-bottom:1px solid var(--ref-rule)!important;
+}
+.estadio27-sede .hub45-rival{color:var(--ref-paper)!important;line-height:1.1!important;font-size:clamp(1.4rem,3.1vw,2.65rem)!important;margin:.2rem 0!important}
+.estadio27-sede .hub45-fixture .hub45-eyebrow{color:var(--ref-guest)!important}
+.estadio27-sede .hub45-fixture p:not(.hub45-eyebrow){color:var(--ref-muted)!important;margin:.3rem 0 0!important}
+.estadio27-sede .hub45 .hub45-actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem;padding:0!important}
+.estadio27-sede .hub45 .hub45-actions button{min-height:44px;color:var(--ref-paper)!important;background:#102321!important;border:1px solid var(--ref-rule)!important;border-radius:.45rem!important}
+.estadio27-sede .hub45 .hub45-actions :is(.hub45-primary,[data-live42=kickoff]){
+ grid-column:1/-1;font-size:1.02rem;font-weight:900;background:var(--ref-lime)!important;color:var(--ref-coal)!important;border:0!important;
+}
+.estadio27-sede .hub45 .hub45-guide{color:var(--ref-paper)!important;background:none!important;min-height:44px;margin:0!important;text-align:left}
+.estadio27-sede .hub45 :is(.hub45-alerts,.hub45-meta){grid-column:1/-1;color:var(--ref-muted)!important}
+.estadio27-sede .hub45 .hub45-alerts{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+.estadio27-sede .hub45 .hub45-alerts > div{border:0!important;border-left:3px solid #6aab82!important;background:#16271f!important;border-radius:.4rem!important;padding:.65rem .9rem!important}
+.estadio27-sede .hub45 .hub45-alerts strong{color:var(--ref-paper)!important}
+.estadio27-sede .squad45a{
+ background:var(--ref-coal)!important;padding:clamp(.5rem,1.7vw,1rem)!important;
+ border-radius:.85rem!important;border:1px solid var(--ref-rule)!important;min-width:0;
+}
+.estadio27-sede .squad45a-kicker{padding:.3rem .15rem;line-height:1.2}
+.estadio27-sede .squad45a-kicker h3{color:var(--ref-paper)!important;font-weight:900;letter-spacing:-.02em}
+.estadio27-sede .squad45a-kicker > b{background:var(--ref-lime)!important;color:var(--ref-coal)!important;border:0!important;border-radius:.35rem!important;padding:.26rem .5rem!important}
+.estadio27-sede .sport-pitch45a{
+ background:repeating-linear-gradient(0deg,#204736 0 12.5%,#28513c 12.5% 25%)!important;
+ margin:0!important;border:1px solid #9cb89473!important;border-radius:.65rem!important;
+ box-shadow:inset 0 0 3rem #081b19a8!important;
+}
+.estadio27-sede .pitch-mark45a{color:#d2e8bf!important;opacity:.66}
+.estadio27-sede .sport-pitch45a .player45a{min-width:0!important;min-height:44px;max-width:100%}
+.estadio27-sede .sport-pitch45a .player45a-name{font-weight:850;text-shadow:0 1px 3px #091917;color:var(--ref-paper)!important}
+.estadio27-sede .squad45a .player45a-pos{color:#dce7d1!important}
+.estadio27-sede .squad45a .player45a-pos b{background:#0a201a!important;color:var(--ref-lime)!important}
+.estadio27-sede .squad45a .player45a[aria-pressed=true]{background:#15251e!important;outline:2px solid var(--ref-lime)}
+.estadio27-sede .squad45a :is(.rail45a,.lineup46-rail){
+ display:grid!important;grid-template-columns:repeat(auto-fill,minmax(min(100%,5.85rem),1fr))!important;
+ gap:.45rem!important;overflow:visible!important;
+}
+.estadio27-sede .squad45a :is(.rail45a,.lineup46-rail) .player45a{
+ width:100%!important;min-width:0!important;max-width:none!important;min-height:56px;border:1px solid var(--ref-rule)!important;border-radius:.4rem!important;background:#1b2c34!important;
+}
+.estadio27-sede .squad45a .subline45a{color:var(--ref-muted)!important}
+.estadio27-sede .prep45a .prep45a-top{background:var(--ref-coal)!important;color:var(--ref-paper)!important}
+.estadio27-sede .prep45a .prep45a-go [data-live42=kickoff]{color:var(--ref-coal)!important;background:var(--ref-lime)!important;border:0!important}
+.estadio27-sede .prep45a :is(.prep45a-go button,.prep45a-back,.reserves45a summary){min-height:44px}
+@media(max-width:680px){
+ .estadio27-sede .hub45 {grid-template-columns:minmax(0,1fr)!important}
+ .estadio27-sede .hub45-mast{min-height:clamp(13.3rem,52vw,19rem)}
+ .estadio27-sede .hub45-mast .career-date77{font-size:.69rem}
+ .estadio27-sede .hub45-mast #hub45-title{font-size:clamp(1.85rem,8vw,3.6rem)!important}
+ .estadio27-sede .hub45 .hub45-fixture{padding-bottom:.62rem!important}
+}
+@media(max-width:360px){
+ .estadio27-sede .hub45 .hub45-alerts{grid-template-columns:minmax(0,1fr)}
+}
+.estadio27-sede .hub45-desk[data-area45="squad"] .section65{
+ display:grid!important;grid-template-columns:2.6rem minmax(0,1fr);align-items:center;
+ column-gap:.7rem;padding:.8rem 1rem!important;margin:0 0 .55rem!important;min-width:0;background:#172832!important;
+}
+.estadio27-sede .hub45-desk[data-area45="squad"] .section65 > svg.ico65 {
+ width:2.5rem!important;height:2.5rem!important;max-width:2.5rem!important;max-height:2.5rem!important;
+ color:var(--ref-lime)!important;margin:0!important;flex:none!important;
+}
+.estadio27-sede .hub45-mast .reflector-identity{margin-bottom:.22rem}.reflector-identity svg{width:clamp(31px,4vw,63px);height:auto;filter:drop-shadow(0 3px 5px #0c1a20)}
+.estadio27-sede .hub45-mast .reflector-venue{margin:0;font-size:.72rem;color:#c2d8ce;font-weight:720;letter-spacing:.09em;text-transform:uppercase}
+.estadio27-sede .hub45-mast .career-date77,.estadio27-sede .hub45-mast .edition65-line{display:none}
+.reflector-pulse,.reflector-players{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem}
+.reflector-pulse article{padding:.54rem .7rem;background:#203139;border-radius:.45rem;min-width:0}
+.reflector-pulse small,.reflector-pulse strong{display:block;line-height:1.2}.reflector-pulse small{font-size:.66rem;color:#b9cdc3;margin-bottom:.25rem}.reflector-pulse strong{font-size:clamp(.85rem,1.7vw,1.3rem);color:#cef371}
+.reflector-players h3{grid-column:1/-1;margin:0 0 .2rem;font-size:.87rem;color:#f5eddd}.reflector-players article{display:grid;grid-template-columns:34px 1fr;gap:0 7px;min-width:0;align-items:center;background:#1d2b35;border-radius:.5rem;padding:.5rem;line-height:1.1}
+.reflector-players small{color:#a8bebf;font-size:.67rem}.reflector-players b{font-size:.77rem}.reflector-num{grid-row:1/span 2;width:31px;height:31px;display:grid;place-items:center;border-radius:50%;border:1px solid #86ad94;color:#e8f3cd;font-weight:850;background:#193e31}
+.estadio27-sede .hub45-desk .reflector-dock{position:fixed!important;inset:auto 0 0;z-index:14;display:flex;justify-content:center;gap:4px;padding:4px 5px max(4px,env(safe-area-inset-bottom));background:#17252df8;border-top:1px solid #597177;box-shadow:0 -6px 24px #070d13c7;margin:0!important}
+.estadio27-sede .reflector-dock :is(button,summary){min-height:48px;color:#f5eddd;min-width:min(18.5vw,95px);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px;margin:0!important;padding:3px!important;background:#1c3038;border-radius:.4rem;font-size:clamp(.52rem,2.2vw,.82rem);line-height:1}
+.estadio27-sede .reflector-dock :is(button,summary)>svg{width:21px;height:21px;flex:0 0 auto;pointer-events:none}
+.estadio27-sede .reflector-dock :is(button[aria-current],button[aria-pressed=true]):not([aria-current=false]){background:#365044;color:#dcf7a2}
+.estadio27-sede:has(.reflector-dock){padding-bottom:55px}
+.estadio27-sede .reflector-dock details[open]>div{position:absolute;bottom:100%;right:5px;background:#23333f;padding:.48rem}
+@media(max-width:480px){.reflector-players{grid-template-columns:1fr}.reflector-players article{min-height:50px}.estadio27-sede .hub45-mast .reflector-identity{margin-top:2.1rem}.reflector-pulse article{padding:.48rem .4rem}.reflector-pulse small{font-size:.58rem}}
+@media(max-width:600px){
+ .estadio27-sede .hub45-desk nav.reflector-dock{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;align-items:stretch}
+ .estadio27-sede .reflector-dock>:is(button,details),.estadio27-sede .reflector-dock details>summary{width:100%!important;min-width:0;max-width:none}
+}
