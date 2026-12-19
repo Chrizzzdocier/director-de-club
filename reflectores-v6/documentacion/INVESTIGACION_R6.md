@@ -17,3 +17,4 @@ Ver prueba-r6.json, generada por pruebas/r6.cjs: diez partidos por versión, mis
 - Etiquetas observadas: 7 → 14. Se comprueba también una secuencia sintética de pase, cinco conducciones, remate y gol sin reaparición del bloque de simulación.
 - Prueba de tres sustituciones en cola, límite, cancelación y restauración CT05 aprobada.
 - No se ha medido aún la cadencia de cuadros en Safari físico ni demostrado 60 FPS. El cambio de arquitectura reduce escrituras dinámicas, pero no equivale a una medición de rendimiento. No declarar fluidez resuelta.
+- Verificación adicional en navegador Chrome de la página desplegada: apertura de portada y sede de Santos, acceso al partido, transición de simulación a remate y gol de Lucas di Yorio al 8′ (1–0), con balón iluminado dentro de portería y luces del sector local. No se jugaron cinco partidos completos en navegador en esta revisión. 
