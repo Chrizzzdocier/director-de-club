@@ -3859,6 +3859,17 @@ body #host04.est-live[data-screen63=match]:not([data-half27]){display:flex!impor
 #host04.est-live .match27-mental button:before,#host04.est-live .match27-speeds:before{display:none}
 #host04.est-live .match27-dock .match27-main button,#host04.est-live .match27-mental button{font-size:11px!important;padding:3px!important;min-height:40px!important}
 }
+@media(min-width:851px){
+body #host04.est-live[data-screen63=match]:not([data-half27])>.match27-dock{justify-content:stretch!important;grid-template-columns:minmax(0,1fr);justify-items:stretch!important}
+#host04.est-live .match27-dock :is(.match27-main,.match27-mental){width:100%!important;max-width:none!important}
+#host04.est-live .match27-dock .match27-speeds{align-items:center;display:flex}
+#host04.est-live .match27-dock .match27-mental button{white-space:nowrap;padding-inline:2px!important;font-size:clamp(11px,1.04vw,14px)!important}
+}
+@media(min-width:851px) and (max-height:815px){
+body #host04.est-live[data-screen63=match]:not([data-half27]){max-width:clamp(880px,calc(326svh - 1250px),1390px)!important;gap:4px 12px!important}
+body #host04.est-live:not([data-half27])>.cmp42-score{height:59px!important}
+}
+@media(max-width:470px){#host04.est-live .match27-dock .match27-main button,#host04.est-live .match27-dock .match27-mental button{font-size:clamp(9px,2.6vw,11px)!important;padding-inline:2px!important}}
 </style></head>
 <body><a class="skip" href="#portada">Saltar a la portada</a>
 <style>.ct-local-copies{margin-top:12px;color:#eef3e8;font-size:.85rem}.ct-local-copies summary{display:flex;align-items:center;min-height:44px;cursor:pointer;color:#dcf1a8}.ct-local-copies button{min-height:44px;margin:.2rem}.ct-local-copies input{color:#fff;width:min(100%,340px);min-height:44px}.ct-local-copies label{display:block;margin-top:.4rem}.ct-local-copies [hidden]{display:none!important}</style><header class="cttop"><span aria-hidden="true">CT</span><div><strong>Cancha de Tinta</strong><small>Carrera integral · R14.4</small></div></header>
@@ -4407,7 +4418,7 @@ function coverVisual(frame,line,t,players){
  if(!frame.ball||!line)return frame;
  let group=blocks143.get(players);
  const now=performance.now();
- if(!group||now-group.time>450){group={time:now-16,offsets:{}};blocks143.set(players,group)}
+ if(!group){group={time:now-16,offsets:{}};blocks143.set(players,group)}
  const dt=Math.max(0,Math.min(.05,(now-group.time)/1000));group.time=now;
  const positions={...frame.positions},ball=frame.ball,actor=ball.owner||line.actor;
  const target=line.after?.positions?.[line.target],pass=target&&['pass','long','through','cross'].includes(line.type);
@@ -13055,7 +13066,7 @@ function makePitch(svg,{flag,overlay,tr=(k,f)=>f,projection65=false,presentation
   g.append(badge);meritIcon(id,g);fitnessIcon(id,g);players.append(g);icons[id]=g;return g;
  }
  function paint(frame,actors=[],line=null,tVisual=0,reduced=false,figureLine=line){
-  if(flat27&&!line)globalThis.EstadioDemo?.reset144?.(playersById);
+  
   if(flat27&&line&&globalThis.EstadioDemo?.coverVisual)frame=EstadioDemo.coverVisual(frame,line,tVisual,playersById);
   if(canvasR6){
    const now=performance.now();if(!line||tVisual>=.999||now-hitStampR6>140){hitStampR6=now;
@@ -13128,7 +13139,7 @@ function makePitch(svg,{flag,overlay,tr=(k,f)=>f,projection65=false,presentation
    for(const [key,val] of Object.entries({x1:ax,y1:ay,x2:bx,y2:by,opacity:line.type==='shot'?'.94':line.type==='loss'||line.type==='recovery'?'.75':'.40'}))trail.setAttribute(key,val);
   } else trail.setAttribute('opacity','0');
  }
- function displayNow(s){setFitness(s);paint({positions:s.positions,ball:s.ball});}
+ function displayNow(s){if(flat27)globalThis.EstadioDemo?.reset144?.(playersById);setFitness(s);paint({positions:s.positions,ball:s.ball});}
  function tactical(s,read,{focus=null,last=null,preview=null}={}){
    if(camera66)planDraw66=[s,read,{focus,last,preview}];
    annotations.replaceChildren();
@@ -21550,7 +21561,7 @@ function mountLive42(host,locale,{unified=false,laboratory=false,loadOnly=false,
      show(true);
      const hold=reduce27()?950:2350;let left=hold,was=performance.now();
      const goalHold=control={complete:false,paused:voluntaryPause68||mode==='pause'};
-     await new Promise(done=>{const count=now=>{if(token!==serial||goalHold.complete)return done();if(!goalHold.paused)left-=(now-was)/ 1;was=now;if(left<=0)return done();requestAnimationFrame(count);};requestAnimationFrame(count);});
+     await new Promise(done=>{const count=now=>{if(token!==serial||goalHold.complete)return done();if(!goalHold.paused)left-=now-was;was=now;if(left<=0)return done();requestAnimationFrame(count);};requestAnimationFrame(count);});
      control=null;if(token!==serial)return;
     }
    }
