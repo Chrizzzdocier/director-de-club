@@ -1,0 +1,36 @@
+.ct14-season{--ct-competition:#efb56c;--ct-panel:#21242f;--ct-border:#3b4353;color:#f3f5f9;display:grid;gap:1rem;min-width:0}
+.ct14-season[data-ct-season14=trophies]{--ct-competition:#f4cf75}
+.ct14-season[data-ct-season14=international]{--ct-competition:#99baff}
+.ct14-season[data-ct-season14=ranking]{--ct-competition:#c3b7f6}
+.ct14-season[data-ct-season14=rivalries]{--ct-competition:#f0a6d1}
+.ct14-season h2,.ct14-season h3,.ct14-season h4,.ct14-season p{margin:0}
+.ct14-season h3{font-size:clamp(.96rem,2vw,1.2rem)}
+.ct14-season .ct14-season-hero{padding:clamp(1rem,3.5vw,2.2rem);border:1px solid var(--ct-border);border-radius:18px;background:linear-gradient(115deg,#202633,#222330 82%);border-inline-start:5px solid var(--ct-competition);display:grid;gap:.45rem}
+.ct14-season-hero>span{letter-spacing:.18em;text-transform:uppercase;font-size:.75rem;font-weight:780;color:var(--ct-competition)}
+.ct14-season-hero h2{font-size:clamp(1.65rem,4vw,2.8rem);line-height:1.06}
+.ct14-season-hero p,.ct14-season-muted{color:#bdc5d5;line-height:1.45}
+.ct14-season-card{border:1px solid var(--ct-border);border-radius:14px;background:var(--ct-panel);padding:clamp(.75rem,2vw,1.2rem);min-width:0;display:grid;gap:.65rem;align-content:start}
+.ct14-season-cardtitle{display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap}
+.ct14-season-chip{background:#303546;color:#f9e6cb;border:1px solid var(--ct-border);border-radius:100px;padding:.35rem .58rem;font-size:.72rem}
+.ct14-season-empty{background:var(--ct-panel);border:1px dashed var(--ct-border);padding:1rem;border-radius:14px;color:#e0e5ec}
+.ct14-season-grid{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr))}
+.ct14-season .ct14-season-round{padding:0 .7rem .45rem;border:1px solid var(--ct-border);border-radius:10px;background:#1c222d}
+.ct14-season-round summary{min-height:44px;color:var(--ct-competition);padding:.8rem .2rem;font-weight:760;cursor:pointer}
+.ct14-season-round summary small{margin-inline-start:.4rem;color:#c3ccda;font-size:.72rem;font-weight:600}
+.ct14-season-tie{border-block-start:1px solid var(--ct-border);padding:.55rem .15rem;display:grid;gap:.45rem}
+.ct14-season-tie article{padding:.35rem .38rem;border-inline-start:2px solid transparent}
+.ct14-season-tie article.mine,.ct14-season-roster .mine{border-inline-start:3px solid var(--ct-competition);background:#313343}
+.ct14-season-tie article>div{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:.4rem;font-size:clamp(.8rem,2.5vw,1rem)}
+.ct14-season-tie article :is(time,small),.ct14-season-advance{font-size:.75rem;color:#c3ccda}
+.ct14-season-tie article>div b{color:var(--ct-competition);white-space:nowrap;padding:.2rem;font-variant-numeric:tabular-nums}
+.ct14-season-tie article>div span:last-child{text-align:right}
+.ct14-season-trophy{display:flex;align-items:center;gap:1rem}
+.ct14-season-trophy svg{width:3.6rem;flex:none;color:var(--ct-competition)}
+.ct14-season-roster{list-style:none;padding:0;margin:0;display:grid;gap:.32rem}
+.ct14-season-roster>li{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;padding:.45rem;background:#252c39;border-radius:6px;min-width:0}
+.ct14-season-roster>li>div{display:grid;flex:1;gap:.18rem;min-width:8ch}
+.ct14-season-roster>li small{font-size:.72rem;color:#c3ccda}
+.ct14-season-actions{display:flex;flex-wrap:wrap;gap:.45rem}
+.ct14-season :is(button,summary):focus-visible{outline:2px solid var(--ct-competition);outline-offset:3px}
+.ct14-season button{min-height:44px;min-width:44px;padding:.5rem .8rem;background:#2e394b;color:#f8f9fc;border:1px solid #687690;border-radius:8px;font-weight:700;cursor:pointer}
+.ct14-season button:hover{background:#3e4c65}

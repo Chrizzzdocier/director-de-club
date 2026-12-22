@@ -1,0 +1,446 @@
+/* R14 · La Casa del Club. UI glue only; state and match actions stay in the Career engine. */
+(() => {
+  'use strict';
+  const host = document.querySelector('#host04');
+  if (!host) return;
+  const tr = (es,en) => document.documentElement.lang.startsWith('en') ? en : es;
+  const esc = v => String(v ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+  const el = (tag, cls, html='') => { const x=document.createElement(tag); x.className=cls; x.innerHTML=html; return x; };
+  const path={
+    home:'M3 11 12 3l9 8v10h-6v-6H9v6H3Z',
+    grid:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
+    team:'m8 4-5 3 2.5 5L8 10v10h8V10l2.5 2L21 7l-5-3a4 4 0 0 1-8 0Z',
+    club:'M3 21h18M5 20V9l7-6 7 6v11M9 20v-5h6v5M9 10h6m-3-3v6',
+    business:'M3 6h18v14H3z M3 10h18m-6 5h3M6 3h12',
+    season:'M3 5h18v16H3z M8 2v6m8-6v6M3 10h18M7 14h4m2 0h4m-10 3h5',
+    media:'M6 3h12v18H6zM9 6h6m-5 12h4',
+    field:'M3 5h18v14H3zM12 5v14m3-7a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+    list:'M5 4h14v16H5z M8 8h8m-8 4h8m-8 4h6',
+    tactics:'M5 17 17 5m-4 0h4v4M5 7l3 3m0-3-3 3m10 5 4 4m0-4-4 4',
+    training:'M3 11v2m3-5v8m3-4h6m3-4v8m3-5v2',
+    star:'M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9z',
+    academy:'m2 7 10-4 10 4-10 4zM6 9v7c4 3 8 3 12 0V9m4-2v8',
+    market:'M3 7h17m-4-4 4 4-4 4m5 6H4m4-4-4 4 4 4',
+    contract:'M5 3h10l4 4v14H5zm9 0v5h5M8 12h8m-8 4h6',
+    staff:'M6 9a3 3 0 1 0 6 0 3 3 0 1 0-6 0zm7 9H3v-1c0-3 3-4 6-4s6 1 6 4v1m1-12a3 3 0 1 1 0 6m2 2c2 0 3 2 3 4h-3',
+    cup:'M7 4h10v5c0 4-2 6-5 6s-5-2-5-6ZM7 6H3v2c0 3 2 4 4 4m10-6h4v2c0 3-2 4-4 4m-5 3v5m-4 1h8',
+    link:'M10 13a4 4 0 0 1 0-6l3-3a4 4 0 0 1 6 6l-2 2m-3-1a4 4 0 0 1 0 6l-3 3a4 4 0 0 1-6-6l2-2',
+    chart:'M4 4v16h16M8 16v-4m5 4V7m5 9v-6',
+    shield:'M12 3l8 3v6c0 4-3 7-8 9-5-2-8-5-8-9V6zM8 12l3 3 5-6',
+    earth:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM3 12h18M12 3c4 4 4 14 0 18-4-4-4-14 0-18Z',
+    envelope:'M3 5h18v14H3zm1 1 8 7 8-7',
+    paper:'M4 4h14v15H4zm14 5h3v10H4m3-11h8m-8 4h8m-8 4h5',
+    press:'M4 9h10l6-5v16l-6-5H4Zm3 6 1 5h3l-1-5',
+    mic:'M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0zM6 10v1a6 6 0 0 0 12 0v-1m-6 7v4m-4 0h8',
+    bolt:'m13 2-9 12h7l-1 8 10-13h-7z',
+    gear:'M12 3v3m0 12v3M3 12h3m12 0h3M6 6l2 2m8 8 2 2M6 18l2-2m8-8 2-2m-1 4a5 5 0 1 1-10 0 5 5 0 1 1 10 0',
+    arrow:'M5 12h14m-5-5 5 5-5 5', back:'M19 12H5m5-5-5 5 5 5'
+  };
+  const icon = k => '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.72" stroke-linejoin="round" stroke-linecap="round" d="'+(path[k]??path.grid)+'"/></svg>';
+  const groups={
+    team:{es:'Equipo',en:'Squad',color:'#f5c885',hint:'Once, entrenamiento y desarrollo',items:[
+      ['lineup','field','Alineación','Starting XI','Define tu once titular','squad'],
+      ['squad','team','Plantilla','Squad','Condición, posiciones y fichas','squad'],
+      ['tactics','tactics','Tácticas','Tactics','Planes y lectura del rival','prep'],
+      ['training','training','Entrenamiento','Training','Prepara la semana de trabajo','squad'],
+      ['specialism','star','Especialización','Specialisation','Trabaja las cualidades de cada jugador','squad'],
+      ['academy','academy','Cantera','Academy','Informes y futbolistas jóvenes','academy']]},
+    club:{es:'Club',en:'Club',color:'#88d8e4',hint:'Proyecto, fichajes e instalaciones',items:[
+      ['market','market','Fichajes y ojeadores','Transfers and scouts','Explora el mercado y negocia','market'],
+      ['contracts','contract','Contratos','Contracts','Salarios, cláusulas y renovaciones','squad'],
+      ['build','club','Instalaciones','Facilities','Proyectos, costes y plazos','finance'],
+      ['staff','staff','Personal','Staff','Cuerpo técnico y especialistas','finance'],
+      ['board','shield','Sala de juntas','Boardroom','Confianza, perspectivas y objetivos','finance'],
+      ['trophies','cup','Sala de trofeos','Trophy room','Títulos e historia del proyecto','story'],
+      ['invite','link','Invitar a un amigo','Invite a friend','Comparte el juego sin enviar tu carrera','next']]},
+    business:{es:'Negocio',en:'Business',color:'#f6a9af',hint:'Recursos, acuerdos y afición',items:[
+      ['finance','chart','Finanzas','Finances','Caja, ingresos y compromisos','finance'],
+      ['sponsor','business','Patrocinios','Sponsorships','Revisa propuestas comerciales','finance'],
+      ['socios','staff','Socios','Supporters','Asistencia y relación con la grada','finance'],
+      ['third-kit','team','Tercera equipación','Third kit','Diseña, compara y gestiona su venta','finance']]},
+    season:{es:'Temporada',en:'Season',color:'#b5baff',hint:'Calendario, resultados y competiciones',items:[
+      ['calendar','season','Calendario','Calendar','Fechas y próximos compromisos','competitions'],
+      ['table','chart','Clasificación','Standings','Posición, puntos y zonas','competitions'],
+      ['cups','cup','Copas','Cups','Cruces, sorteos y eliminatorias','competitions'],
+      ['international','earth','Fútbol internacional','International football','Ventanas y selección nacional','competitions'],
+      ['rank','shield','Ranking interclubes','Club ranking','Registros y opciones de clasificación','competitions']]},
+    media:{es:'Medios',en:'Media',color:'#a6e0ad',hint:'Buzón, noticias y ecos de la jornada',items:[
+      ['phone','envelope','Teléfono y buzón','Phone and inbox','Mensajes y decisiones por resolver','inbox'],
+      ['news','paper','Noticias','News','Resultados, movimientos y avisos del club','next'],
+      ['press','press','Prensa','Press','La Tribuna y las voces del fútbol','tribuna'],
+      ['conference','mic','Rueda de prensa','Press conference','Encuentros con la prensa y declaraciones','next'],
+      ['rivals','bolt','Rivalidades','Rivalries','Historia y próximos duelos','competitions']]}
+  };
+  const rows=Object.entries(groups).flatMap(([g,def])=>def.items.map((x,i)=>({g,id:x[0],icon:x[1],es:x[2],en:x[3],desc:x[4],native:x[5],i:i+1})));
+  const get=id=>rows.find(x=>x.id===id);
+  const label=row=>tr(row.es,row.en);
+  let group='team', pick=null, drawer=false, transferTop=false, updateQueued=false;
+  const context=()=>{
+    const bridge=typeof host.r14Desk==='function'?host.r14Desk():null;
+    const state=bridge?.state??window.EstadioDemo?.session?.state;
+    return {...bridge,state,name:bridge?.name??(id=>window.EstadioDemo?.cat(id)?.name??state?.foundation43?.[id]?.name??id)};
+  };
+  function cta(id,text,iq='arrow',cl=''){
+    return '<button class="'+cl+'" type="button" data-r14to="'+id+'">'+icon(iq)+'<span>'+esc(text)+'</span></button>';
+  }
+  const info=(key,val)=>'<div class="r14-info"><small>'+esc(key)+'</small><strong>'+esc(val??'—')+'</strong></div>';
+  function funds(c,v){
+    const curr=c.state?.world40?.finance78?.clubs?.[c.state.clubId]?.currency??(c.state?.profile==='eng'?'GBP':'MXN');
+    return Number.isFinite(v)?new Intl.NumberFormat(tr('es-MX','en-GB'),{style:'currency',currency:curr,notation:'compact',maximumFractionDigits:1}).format(v/100):'—';
+  }
+  const ours=(r,id)=>r.home===id||r.away===id;
+  const stadium=(accent='#d8a577') => '<svg class="r14-stadium" viewBox="0 0 810 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="r14-stand" y2="1"><stop stop-color="#202c39"/><stop offset="1" stop-color="#0f141c"/></linearGradient><pattern id="r14-fans" width="26" height="17" patternUnits="userSpaceOnUse"><path d="M1 8h5m6-4h3m5 7h4" stroke="'+esc(accent)+'" stroke-opacity=".58" stroke-width="2" stroke-linecap="round"/><path d="M2 13h3m14-11h5" stroke="#bbc6ca" stroke-opacity=".4" stroke-width="2" stroke-linecap="round"/></pattern></defs><path d="M0 0h810v300H0z" fill="#131d2a"/><path d="M345 94 680 9l130 32v259H114Z" fill="url(#r14-stand)" stroke="#526474"/><path d="M423 104 690 34l120 31v88L240 250Z" fill="url(#r14-fans)"/><path d="M325 164 810 74m-527 115 527-83M290 215l520-77" stroke="#7f8c95" stroke-opacity=".4" stroke-width="2"/><path d="M456 207 757 162l53 138H319Z" fill="#304838"/><path d="m518 201 30-5-54 104h-40zm110-16 25-3 4 118h-43zm86-13 22-3 48 131h-46z" fill="#60856a" opacity=".38"/><path d="m487 222 264-38 51 109H419Zm165-23 19 94" fill="none" stroke="#b9cdc1" stroke-opacity=".5" stroke-width="2"/><path d="m696 48 10-34m-20 3h42M668 87l23-13m73 30 36-22" stroke="#e8cda2" stroke-opacity=".63" stroke-width="2"/></svg>';
+  function decorateHome(c){
+    const hub=host.querySelector('.hub45'); if(!hub||hub.dataset.r14)return;
+    hub.dataset.r14='on';
+    const s=c.state,id=s?.clubId,w=c.w;
+    const club=window.EstadioDemo?.cat(id), color=club?.identity?.colors?.home;
+    const safe=typeof color==='string'&&/^#[0-9a-f]{6}$/i.test(color)?color:'#d8a577';
+    if(safe)hub.style.setProperty('--r14-club',safe);
+    const mast=hub.querySelector('.hub45-mast');
+    mast?.prepend(el('div','r14-mast-art',stadium(safe)));
+    if(mast){let mark=mast.querySelector('.r14-club-mark');if(!mark&&id&&window.EstadioDemo?.crest){mark=el('div','r14-club-mark',window.EstadioDemo.crest(id));mast.querySelector('#hub45-title')?.before(mark);}}
+    const hero=hub.querySelector('.hub45-actions');
+    const play=hero?.querySelector('[data-live42=kickoff]'),prep=hero?.querySelector('[data-live42=open]');
+    if(play&&prep){
+      play.textContent=tr('Jugar sin preparar','Play with current setup');play.classList.remove('hub45-primary');
+      prep.innerHTML=esc(tr('Preparar partido','Prepare match'))+icon('arrow');prep.classList.add('hub45-primary');hero.prepend(prep);
+    }
+    const recent=s?.results?.filter(r=>ours(r,id)).slice(-5)??[];
+    const latest=recent.at(-1), board=w?.club79?.board, story=w?.story44;
+    const trust=board?.trusted, press=c.archive?.press, quotes=press?.responses??[];
+    const moral=(w?.own??[]).map(p=>s?.care?.[p.id]?.morale).filter(Number.isFinite);
+    const morale=moral.length?Math.round(moral.reduce((a,b)=>a+b,0)/moral.length):null;
+    const rank=story?.row?.played?story.row.rank:null;
+    const relation=Object.values(press?.relations??{}).filter(Number.isFinite).reduce((a,b)=>a+b,0);
+    const form=recent.map(r=>{
+      const margin=(r.home===id?1:-1)*(r.homeGoals-r.awayGoals),state=margin>0?'win':margin<0?'loss':'draw';
+      const desc=margin>0?tr('Victoria','Win'):margin<0?tr('Derrota','Loss'):tr('Empate','Draw');
+      return '<span data-form="'+state+'" title="'+esc(desc+' · '+scoreTitle(r,c.name))+'" aria-label="'+esc(desc)+'">'+(margin>0?tr('V','W'):margin<0?tr('D','L'):tr('E','D'))+'</span>';
+    }).join('');
+    const fanScore=w?.finance78?.fans??s?.world40?.finance78?.clubs?.[id]?.fans;
+    const goal=Number.isInteger(story?.target)?tr('Entre los primeros ','Top ')+story.target:tr('Meta sin definir','Target not set');
+    const boardStatuses={secure:tr('En función','In post'),renewed:tr('Contrato renovado','Contract renewed'),warning:tr('En revisión','Under review'),dismissed:tr('Cese registrado','Dismissal recorded')};
+    const boardLabel=boardStatuses[board?.status]??(Number.isFinite(trust)?tr('Confianza registrada','Confidence recorded'):tr('Sin dato','Not recorded'));
+    const mediaLabel=!quotes.length?tr('Sin respuesta','No statements'):relation>0?tr('Saldo favorable','Favourable balance'):relation<0?tr('Saldo crítico','Critical balance'):tr('Saldo mixto','Mixed balance');
+    const smallDate=d=>typeof d==='string'&&/^\d{4}-\d\d-\d\d$/.test(d)?new Intl.DateTimeFormat(tr('es-MX','en-GB'),{day:'numeric',month:'short',timeZone:'UTC'}).format(new Date(d+'T12:00:00Z')):'—';
+    const recordCard=(k,v,n,state='neutral')=>'<div class="r141-signal" data-tone="'+state+'"><small>'+esc(k)+'</small><strong>'+esc(v)+'</strong><span>'+esc(n)+'</span></div>';
+    const metrics=el('section','r14-scoreline r141-scoreline',
+      '<div class="r141-signal r141-form"><small>'+esc(tr('Forma · últimos cinco','Form · last five'))+'</small><strong class="r14-form">'+(form||esc(tr('Por empezar','Not started')))+'</strong><span>'+esc(latest?scoreTitle(latest,c.name):tr('Todavía no hay un resultado oficial.','There is no official result yet.'))+'</span></div>'
+      +recordCard(tr('Objetivo de liga','League target'),goal,rank?(rank+'º · '+story.row.points+tr(' pts',' pts')):tr('Sin posición consolidada','No settled position'),rank&&story?.target?(rank<=story.target?'positive':'watch'):'neutral')
+      +recordCard(tr('Moral del plantel','Squad morale'),Number.isFinite(morale)?morale+'/100':'—',tr('Media actual de la plantilla','Current squad average'))
+      +recordCard(tr('Directiva','Board'),Number.isFinite(trust)?Math.round(trust)+'/100':'—',boardLabel,board?.status==='warning'||board?.status==='dismissed'?'watch':board?.status==='renewed'?'positive':'neutral')
+      +recordCard(tr('Afición','Supporters'),Number.isFinite(fanScore)?Math.round(fanScore)+'/100':'—',tr('Indicador actual del club','Current club indicator'))
+      +recordCard(tr('Prensa','Media'),mediaLabel,quotes.length?quotes.length+tr(' declaraciones guardadas',' statements on record'):tr('Responder es opcional','Answers are optional'),quotes.length?relation>0?'positive':relation<0?'watch':'neutral':'neutral'));
+    hero?.closest('.hub45-match')?.after(metrics);
+    const unread=c.w?.inbox?.filter(x=>!x.read).length??0;
+    const reports=(c.archive?.reports??[]).filter(a=>a.owner===id);
+    const lastReport=reports.at(-1);
+    const upcoming=[...(c.tt?.batch??[]),...(c.tt?.season?.fixtures??[]),...Object.values(c.tt?.status?.tournaments??{}).flatMap(x=>x.playoffs?.fixtures??[])];
+    const played=new Set((s?.results??[]).map(x=>x.id)), seen=new Set();
+    const later=upcoming.filter(x=>x?.date&&ours(x,id)&&!played.has(x.id)&&!seen.has(x.id)&&seen.add(x.id)).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,3);
+    const feed=el('aside','r14-touchline r141-lanes',
+      '<article><small>'+esc(tr('BANDEJA DEL CLUB','CLUB INBOX'))+'</small><h3>'+esc(unread?unread+tr(unread===1?' mensaje pendiente':' mensajes pendientes',unread===1?' unread message':' unread messages'):tr('Buzón al día','Inbox up to date'))+'</h3>'
+      +'<p>'+esc(tr('Consulta avisos sin avanzar la jornada.','Read notices without advancing the matchday.'))+'</p>'+cta('phone',tr('Ir al buzón','Open inbox'),'envelope')+'</article>'
+      +'<article><small>'+esc(tr('EN EL CALENDARIO','ON THE CALENDAR'))+'</small><h3>'+esc(tr('Siguientes compromisos','Upcoming fixtures'))+'</h3>'
+      +(later.length?'<ul>'+later.map(x=>'<li><time datetime="'+esc(x.date)+'">'+esc(smallDate(x.date))+'</time><b>'+esc(c.name(x.home===id?x.away:x.home))+'</b></li>').join('')+'</ul>':'<p>'+esc(tr('No hay cruces confirmados en el calendario.','There are no confirmed fixtures on the calendar.'))+'</p>')+cta('calendar',tr('Ver fechas','See dates'),'season')+'</article>'
+      +'<article><small>'+esc(tr('LA TRIBUNA','THE STAND'))+'</small><h3>'+esc(lastReport?.official?scoreTitle(lastReport.official,c.name):tr('Todavía sin crónicas','No reports yet'))+'</h3><p>'+esc(lastReport?tr('Acta y cobertura de la fecha ','Report and coverage for ')+smallDate(lastReport.date):tr('Los partidos oficiales abren el archivo del club.','Official fixtures build your club archive.'))+'</p>'+cta('news',tr('Leer noticias','Read news'),'paper')+'</article>');
+    const cup=c.tt?.batch?.find(f=>ours(f,id)&&['national-cup','league-cup','super-cup','europe-a','europe-b','europe-c','north-champions','north-crossborder'].includes(f.tournamentId));
+    if(cup){
+      const n=cup.home===id?cup.away:cup.home, t=c.label?.(cup.tournamentId)??tr('Copa','Cup');
+      const note=el('aside','r14-cup-note','<div><small>'+esc(tr('CRUCE CONFIRMADO','CONFIRMED CUP TIE')+' · '+t)+'</small><strong>'+esc(c.name(n))+'</strong><time>'+esc(cup.date)+'</time></div>'+cta('cups',tr('Ver los cruces','See cup ties'),'cup'));
+      hub.querySelector('.r14-scoreline')?.after(note);
+    }
+    const advance=hub.querySelector('.r141-advance-open');
+    if(advance)feed.querySelector('article:nth-child(2)')?.append(advance);
+    hub.append(feed);
+  }
+  function menuSummary(row,{state:s,w,tt,archive}){
+    const id=s?.clubId;
+    switch(row.id){
+      case 'lineup':return w?.own?.length?tr('Once y banquillo','Lineup and bench'):null;
+      case 'squad':return w?.own?.length? w.own.length+tr(' futbolistas con contrato',' players under contract'):null;
+      case 'market':return w?tr(w.open?'Ventana de fichajes abierta':'Mercado cerrado · consulta fechas',w.open?'Transfer window open':'Transfer window closed'):null;
+      case 'academy':return Number.isInteger(w?.academy44?.active)?w.academy44.active+tr(' en seguimiento',' under observation'):null;
+      case 'contracts':return w?.story44?.expiring?.length? w.story44.expiring.length+tr(' por vencer',' expiring soon'):null;
+      case 'phone':return w?.inbox?.filter(x=>!x.read).length? w.inbox.filter(x=>!x.read).length+tr(' sin leer',' unread'):null;
+      case 'calendar':return tt?.day?tr('Próxima fecha · ','Next date · ')+tt.day:null;
+      case 'table':return w?.story44?.row?.played? w.story44.row.rank+'º · '+w.story44.row.points+' pts':null;
+      case 'news':return archive?.reports?.length? archive.reports.length+tr(' crónicas conservadas',' reports archived'):null;
+      case 'finance':return w&&Number.isFinite(w.cash)?tr('Caja · ','Cash · ')+funds({state:s},w.cash):null;
+      default:return null;
+    }
+  }
+  function directory(c,home){
+    const cards=Object.entries(groups).map(([k,g])=>{
+      const txt=tr(g.es,g.en);
+      return '<button type="button" data-r14group="'+k+'" aria-expanded="'+(group===k)+'" style="--room:'+g.color+'">'+icon(k)+'<span><b>'+esc(txt)+'</b><small>'+esc(tr(g.hint,g.en+' management'))+'</small></span><i>'+g.items.length+'</i></button>';
+    }).join('');
+    const current=groups[group];
+    const buttons=rows.filter(x=>x.g===group).map(row=>'<button type="button" data-r14to="'+row.id+'" '+(pick===row.id?'aria-current="page" ':'')+'>'+icon(row.icon)+'<span><b>'+esc(label(row))+'</b><small>'+esc(menuSummary(row,c)??tr(row.desc,row.en))+'</small></span>'+icon('arrow')+'</button>').join('');
+    return el('section','r14-directory',
+      '<div class="r14-directory-title"><p>'+esc(tr('CENTRO DE MANDO','CONTROL CENTRE'))+'</p><h2>'+esc(tr('Gestiona tu club','Manage your club'))+'</h2><small>'+esc(tr('Gestionar no avanza el calendario','Management does not advance the calendar'))+'</small></div>'
+      +'<div class="r14-family" role="group" aria-label="'+esc(tr('Áreas de gestión','Management areas'))+'">'+cards+'</div>'
+      +'<div class="r14-destinations" style="--room:'+current.color+'" aria-label="'+esc(tr(current.es,current.en))+'">'+buttons+'</div>');
+  }
+  function dock(isHome){
+    return el('nav','r14-dock',
+      cta('home',tr('Sede','Clubhouse'),'home',isHome?'is-here':'')
+      +cta('menu',tr('Gestión','Manage'),'grid')
+      +cta('calendar',tr('Calendario','Calendar'),'season',pick==='calendar'?'is-here':'')
+      +cta('phone',tr('Buzón','Inbox'),'envelope',pick==='phone'?'is-here':'')
+      +cta('settings',tr('Ajustes','Settings'),'gear'));
+  }
+  const blank=(h,p)=>'<article class="r14-blank">'+icon('field')+'<h3>'+esc(h)+'</h3><p>'+esc(p)+'</p></article>';
+  const articleLink=(id,label)=>'<button type="button" data-article68="'+esc(id)+'">'+esc(label)+icon('arrow')+'</button>';
+  const scoreTitle=(r,n)=>n(r.home)+' '+r.homeGoals+'–'+r.awayGoals+' '+n(r.away);
+  function rosterPanel(c,wrap){
+    const s=c.state;
+    const model=window.Comunidad05?.plantilla?.(s);
+    if(!model?.players)return false;
+    const role={GK:'POR · Portero',CB:'DFC · Defensa central',LB:'LI · Lateral izquierdo',RB:'LD · Lateral derecho',DM:'MCD · Mediocentro defensivo',CM:'MC · Mediocampista',AM:'MCO · Mediocentro ofensivo',LW:'EI · Extremo izquierdo',RW:'ED · Extremo derecho',ST:'DC · Delantero centro',LM:'MI · Medio izquierdo',RM:'MD · Medio derecho',LWB:'CAI · Carrilero izquierdo',RWB:'CAD · Carrilero derecho'};
+    const groups=[['xi',tr('Titulares','Starting XI'),p=>model.lineup.includes(p.id)],['bench',tr('Banquillo y rotación','Bench and rotation'),p=>!p.reserve&&!model.lineup.includes(p.id)],['reserve',tr('Reservas','Reserves'),p=>p.reserve&&!model.lineup.includes(p.id)]];
+    const market=new Map((c.w?.own??[]).map(p=>[p.id,p]));
+    const card=p=>{
+      const profile=market.get(p.id),care=s.care?.[p.id],form=(s.history43?.[p.id]??[]).filter(x=>x.clubId===s.clubId&&Number.isFinite(x.rating)).at(-1);
+      const fis=Number.isFinite(p.condition)?p.condition:'—', st=p.available?tr('Disponible','Available'):tr('No disponible','Unavailable');
+      const reg=care?.injury?tr('Lesión registrada','Recorded injury'):care?.concern?tr('Molestias registradas','Recorded concern'):p.registration05?.eligible===false?tr('No inscrito','Not registered'):st;
+      const statNames={GK:[['keeping','Portería'],['vision','Lectura']],CB:[['defence','Defensa'],['pace','Velocidad']],LB:[['defence','Defensa'],['passing','Pase']],RB:[['defence','Defensa'],['passing','Pase']],DM:[['defence','Defensa'],['vision','Visión']],CM:[['passing','Pase'],['vision','Visión']],AM:[['vision','Visión'],['finishing','Definición']],LW:[['pace','Velocidad'],['passing','Pase']],RW:[['pace','Velocidad'],['passing','Pase']],ST:[['finishing','Definición'],['pace','Velocidad']]};
+      const stats=(statNames[p.role]??[['passing','Pase']]).filter(([k])=>Number.isFinite(p.attrs?.[k])).map(([k,n])=>info(n,Math.round(p.attrs[k]))).join('');
+      const shirt='<span class="r14-roster-shirt" aria-hidden="true">'+icon('team')+'<b>'+esc(p.number??'')+'</b></span>';
+      return '<details class="r14-roster-card"><summary>'+shirt+'<span><b>'+esc(p.name)+'</b><small>'+esc(role[p.role]??p.role??'')+'</small></span><strong>'+esc(p.ovr)+'</strong><span class="r14-roster-fit">'+esc(fis)+(Number.isFinite(fis)?'%':'')+'</span></summary><div class="r14-roster-extra">'
+        +info(tr('Estado','Status'),reg)+info(tr('Última nota','Last rating'),form?form.rating.toFixed(1):'—')
+        +info(tr('Vence contrato','Contract expiry'),Number.isInteger(profile?.endDay)&&c.date?c.date(profile.endDay):'—')
+        +info(tr('Salario mensual','Monthly wage'),Number.isFinite(profile?.wage)&&c.money?c.money(profile.wage):'—')
+        +stats+'</div></details>';
+    };
+    wrap.innerHTML='<section class="r14-roster"><header><p>'+esc(tr('EXPEDIENTES DEL CLUB','CLUB DOSSIERS'))+'</p><h3>'+esc(tr('Las caras de tu vestuario','The faces in your dressing room'))+'</h3><small>'+esc(tr('Abre una ficha para ver disponibilidad, contrato y cualidades.','Open a dossier to see availability, contract and abilities.'))+'</small>'+cta('lineup',tr('Editar el once','Edit the starting XI'),'field')+'</header>'
+      +'<div class="r14-roster-filter" role="group" aria-label="'+esc(tr('Grupos de plantilla','Squad groups'))+'">'+groups.map(([k,l,condition])=>'<button type="button" data-r14-roster="'+k+'" aria-pressed="'+(k==='xi')+'">'+esc(l)+' · '+model.players.filter(condition).length+'</button>').join('')+'</div>'
+      +groups.map(([k,l,condition])=>'<div class="r14-roster-grid" data-r14-roster-panel="'+k+'" '+(k==='xi'?'':'hidden')+'>'+model.players.filter(condition).map(card).join('')+'</div>').join('')+'</section>';
+    wrap.querySelectorAll('[data-r14-roster]').forEach(b=>b.onclick=()=>{
+      const k=b.dataset.r14Roster;for(const v of wrap.querySelectorAll('[data-r14-roster]'))v.setAttribute('aria-pressed',String(v===b));
+      for(const q of wrap.querySelectorAll('[data-r14-roster-panel]'))q.hidden=q.dataset.r14RosterPanel!==k;
+    });
+    return true;
+  }
+  let currentReport141=null, deferredReport141=null, lastStatement141=null;
+  const mediaSignals={
+    fans:['Grada','Supporters','envelope'],board:['Dirección','Club leadership','shield'],dressingRoom:['Vestuario','Dressing room','team']
+  };
+  const pressTones={
+    rivalry:['Rivalidad','Rivalry'],reporting:['Comunicado','Report'],mixed:['Contraste','Mixed reaction'],analysis:['Análisis','Analysis'],
+    supportive:['A favor','Supportive'],critical:['Crítica','Critical'],humor:['Grada','Terrace humour']
+  };
+  function signed(v){
+    return v>0?'+'+v:v<0?'−'+Math.abs(v):'0';
+  }
+  function relations141(c){
+    const relation=c.archive?.press?.relations??{}, answers=c.archive?.press?.responses??[];
+    return '<aside class="r141-echo"><header><p>'+esc(tr('ECO DE TUS DECLARACIONES','REACTION TO YOUR STATEMENTS'))+'</p><h3>'+esc(tr('Tres puntos de vista','Three points of view'))+'</h3><small>'+esc(tr('Saldos narrativos. No modifican la clasificación ni la confianza formal de la directiva.','Narrative balances. These do not change league standings or formal board confidence.'))+'</small></header><div>'
+      +Object.entries(mediaSignals).map(([key,[es,en,glyph]])=>{const v=Number.isFinite(relation[key])?relation[key]:0;return '<article data-tone="'+(v>0?'positive':v<0?'watch':'neutral')+'">'+icon(glyph)+'<span><b>'+esc(tr(es,en))+'</b><small>'+esc(!answers.length?tr('Sin declaraciones','No statements'):v===0?tr('Sin saldo neto','No net change'):v>0?tr('Saldo favorable','Favourable balance'):tr('Saldo crítico','Critical balance'))+'</small></span><strong>'+signed(v)+'</strong></article>';}).join('')
+      +'</div></aside>';
+  }
+  function newsroom141(id,c,wrap){
+    const s=c.state,archive=c.archive??{},reports=(archive.reports??[]).filter(a=>a?.official&&(!s?.clubId||a.owner===s.clubId)).slice().reverse();
+    const appointment=reports.find(a=>a.id===currentReport141)??reports[0];
+    const news=c.pressReport?.(appointment?.id)??null;
+    const pressNews=(news?.posts??[]).filter(x=>x?.author&&x?.text);
+    const chooser=reports.length>1?'<div class="r141-archive" role="group" aria-label="'+esc(tr('Ediciones del club','Club issues'))+'">'+reports.map(a=>'<button type="button" data-r141-report="'+esc(a.id)+'" aria-pressed="'+(a.id===appointment?.id)+'"><time datetime="'+esc(a.date)+'">'+esc(a.date)+'</time><b>'+esc(scoreTitle(a.official,c.name))+'</b></button>').join('')+'</div>':'';
+    const latestTitle=appointment?scoreTitle(appointment.official,c.name):tr('La primera edición está por escribirse','The first issue has yet to be written');
+    const archiveHeader='<header class="r141-edition"><div><p>'+esc(tr('LA TRIBUNA · EDICIÓN DE CARRERA','THE STAND · CAREER EDITION'))+'</p><h3>'+esc(latestTitle)+'</h3><small>'+esc(appointment?appointment.date+' · '+(c.label?.(appointment.tournament)??tr('Partido oficial','Official fixture')):tr('Las crónicas nacen de los partidos oficiales. Aquí no se simulan hechos que aún no ocurrieron.','Reports come from official matches. Events that have not happened are not simulated here.'))+'</small></div>'
+      +(appointment?articleLink(appointment.id,tr('Abrir acta','Open match report')):cta('calendar',tr('Ver calendario','See schedule'),'season'))+'</header>';
+    const toneKey=v=>pressTones[v]?v:'reporting';
+    const story=(item,i)=>{const k=toneKey(item.tone),badge=pressTones[k];return '<article class="r141-voice" data-r141-voice="'+esc(k)+'"><span>'+icon(k==='analysis'?'chart':k==='humor'?'bolt':'mic')+'</span><div><small>'+esc(tr(...badge))+'</small><h4>'+esc(item.author)+'</h4><p>'+esc(item.text)+'</p></div></article>';};
+    let middle;
+    if(id==='conference'){
+      const invitation=news?.invitation, done=!!appointment?.pressInput?.matchId&&(archive.press?.responses??[]).some(x=>x.matchId===appointment.pressInput.matchId);
+      const yes=invitation?.choices?.length&&typeof c.answerPress==='function';
+      const changed=lastStatement141?.id===appointment?.id&&lastStatement141?.snapshot;
+      const now=archive.press?.relations??{};
+      const recap=changed?Object.entries(mediaSignals).flatMap(([k,[es,en]])=>{
+        const b=lastStatement141.snapshot[k]??0,a=now[k]??0;return a!==b?[tr(es,en)+' '+signed(a-b)+' ('+signed(b)+' → '+signed(a)+')']:[];
+      }):[];
+      let action;
+      if(yes&&deferredReport141!==appointment.id){
+        action='<div class="r141-interview-live"><div><small>'+esc(tr('CONVOCATORIA OPCIONAL','OPTIONAL INTERVIEW'))+'</small><h4>'+esc(invitation.author)+'</h4><blockquote>'+esc(invitation.question)+'</blockquote></div><div class="r141-replies">'
+          +invitation.choices.map(o=>{
+            const preview=c.pressPreview?.(appointment.id,o.id);
+            const dd=preview?Object.entries(mediaSignals).flatMap(([k,[es,en]])=>Number.isFinite(preview[k])&&preview[k]!==Number(now[k]??0)?[tr(es,en)+' '+signed(preview[k]-Number(now[k]??0))]:[]):[];
+            return '<button type="button" data-r141-statement="'+esc(o.id)+'"><b>'+esc(o.label)+'</b><small>'+esc(o.quote??'')+'</small>'+(preview?'<span>'+esc(dd.join(' · ')||tr('Sin cambio previsto en los saldos narrativos.','No expected change in narrative balances.'))+'</span>':'')+'</button>';
+          }).join('')
+          +'<button type="button" class="r141-reply-later" data-r141-interview="defer">'+esc(tr('Ahora no','Not now'))+'</button></div></div>';
+      }else if(yes){
+        action='<div class="r141-press-rest">'+icon('mic')+'<h4>'+esc(tr('Entrevista aplazada','Interview set aside'))+'</h4><p>'+esc(tr('No se registró ninguna respuesta ni cambiaron los saldos narrativos. Puedes volver a abrir la pregunta.','No answer was recorded and narrative balances did not change. You can open the question again.'))+'</p><button type="button" data-r141-interview="resume">'+esc(tr('Volver a la pregunta','Return to the question'))+'</button></div>';
+      }else if(done){
+        const quote=pressNews.find(x=>x.kind==='quote');
+        action='<div class="r141-press-rest">'+icon('mic')+'<h4>'+esc(tr('Declaración registrada','Statement recorded'))+'</h4><p>'+esc(quote?.text??tr('La respuesta forma parte del archivo de esta jornada.','The reply is part of this matchday record.'))+'</p>'+(recap.length?'<small class="r141-response-delta">'+esc(recap.join(' · '))+'</small>':'')+'</div>';
+      }else{
+        action='<div class="r141-press-rest">'+icon('mic')+'<h4>'+esc(tr('Sin entrevista pendiente','No pending interview'))+'</h4><p>'+esc(appointment?tr('No hay una pregunta disponible para esta edición. Consulta el acta o las reacciones de La Tribuna.','There is no question for this edition. Open the match report or read reactions in The Stand.'):tr('Después de un partido oficial puede abrirse una pregunta de prensa. No tienes que responder para seguir tu carrera.','After an official match you may get a press question. You do not have to answer to continue your career.'))+'</p>'+cta('press',tr('Ir a La Tribuna','Go to The Stand'),'press')+'</div>';
+      }
+      middle='<div class="r141-news-grid"><section class="r141-interview">'+action+'<p role="status" class="r141-press-feedback"></p></section>'+relations141(c)+'</div>';
+    }else{
+      const filters=[...new Set(pressNews.map(x=>toneKey(x.tone)))];
+      const filterControls=filters.length>1?'<div class="r141-voice-filters" role="group" aria-label="'+esc(tr('Filtrar voces','Filter reactions'))+'"><button type="button" data-r141-tone="all" aria-pressed="true">'+esc(tr('Todas las voces','All reactions'))+'</button>'+filters.map(k=>'<button type="button" data-r141-tone="'+esc(k)+'" aria-pressed="false">'+esc(tr(...pressTones[k]))+'</button>').join('')+'</div>':'';
+      const storyLatest=appointment?('<p>'+esc(tr('La cobertura distingue el análisis del resultado y las reacciones del entorno.','Coverage distinguishes match analysis from voices around the club.'))+'</p>'):('<p>'+esc(tr('Mientras tanto, consulta los avisos del club y prepara la próxima fecha.','In the meantime you can read club notices and prepare the next fixture.'))+'</p>');
+      const lead=id==='news'?'<div class="r141-news-lead"><h4>'+esc(tr('En portada','Front page'))+'</h4>'+storyLatest+cta('phone',tr('Ver avisos del club','Read club notices'),'envelope')+'</div>':'';
+      middle='<div class="r141-news-grid"><section class="r141-voices">'+lead+'<h4>'+esc(tr('Voces de la jornada','Matchday voices'))+'</h4>'+filterControls
+        +(pressNews.length?pressNews.map(story).join(''):'<p class="r141-no-voices">'+esc(appointment?tr('No se conservaron reacciones para esta acta. El resultado sigue en el archivo.','Reactions for this report were not retained. The result remains on file.'):tr('Aún no hay reacciones publicadas en esta carrera.','This career has no published reactions yet.'))+'</p>')
+        +(news?.invitation?cta('conference',tr('Ir a la entrevista opcional','Open the optional interview'),'mic'):'')+'</section>'+relations141(c)+'</div>';
+    }
+    wrap.innerHTML='<section class="r141-newsroom">'+archiveHeader+chooser+middle+'</section>';
+    wrap.onclick=e=>{
+      const r=e.target.closest('[data-r141-report]');
+      if(r){currentReport141=r.dataset.r141Report;newsroom141(id,c,wrap);[...wrap.querySelectorAll('[data-r141-report]')].find(x=>x.dataset.r141Report===currentReport141)?.focus({preventScroll:true});return;}
+      const t=e.target.closest('[data-r141-tone]');
+      if(t){for(const x of wrap.querySelectorAll('[data-r141-tone]'))x.setAttribute('aria-pressed',String(x===t));for(const x of wrap.querySelectorAll('[data-r141-voice]'))x.hidden=t.dataset.r141Tone!=='all'&&x.dataset.r141Voice!==t.dataset.r141Tone;return;}
+      const k=e.target.closest('[data-r141-interview]');
+      if(k){deferredReport141=k.dataset.r141Interview==='defer'?appointment?.id:null;newsroom141(id,c,wrap);return;}
+      const d=e.target.closest('[data-r141-statement]');
+      if(d&&appointment?.id&&news?.invitation&&typeof c.answerPress==='function'){
+        const saved={id:appointment.id,snapshot:{...archive.press?.relations}};
+        const result=c.answerPress(appointment.id,d.dataset.r141Statement);
+        if(result===true){lastStatement141=saved;deferredReport141=null;}
+        else{const p=wrap.querySelector('.r141-press-feedback');if(p)p.textContent=String(result||tr('La pregunta ya no está disponible.','This interview is no longer available.'));}
+      }
+    };
+    return true;
+  }
+  function readPanel(id,c,wrap){
+    if(id==='squad')return rosterPanel(c,wrap);
+    if(id==='settings'){
+      wrap.innerHTML='<div class="r14-editorial"><article><small>'+esc(tr('CARRERA','CAREER'))+'</small><h3>'+esc(tr('Tu partida, bajo control','Keep your career safe'))+'</h3><p>'+esc(tr('Exporta una copia CT05 antes de cambiar de navegador. Para importar un respaldo o cambiar de carrera, vuelve a la portada.','Export a CT05 backup before changing browsers. To import or switch careers, return to the start screen.'))+'</p>'
+      +cta('export',tr('Exportar respaldo CT05','Export CT05 backup'),'contract')+cta('import',tr('Abrir respaldo CT05','Open CT05 backup'),'link')+cta('launcher',tr('Volver a la portada','Back to start'),'back')+'</article>'
+      +'<article><small>'+esc(tr('GUÍA DE BANQUILLO','DUGOUT GUIDE'))+'</small><h3>'+esc(tr('La primera semana','Your first week'))+'</h3><details><summary>'+esc(tr('Cómo jugar esta Carrera','How to play this career'))+'</summary><ul><li>'+esc(tr('Gestionar plantilla, mercado o finanzas no avanza la fecha; «Preparar partido» te deja revisar el encuentro antes de jugar.','Squad, transfer and finance work do not advance the date. Prepare match opens a preview.'))+'</li><li>'+esc(tr('Cuando el mercado está cerrado, puedes buscar jugadores y revisar la fecha de apertura.','When the window is closed you can scout players and check when it reopens.'))+'</li><li>'+esc(tr('Durante el directo, pausa, consulta la narración y el estado físico, y prepara cambios. El siguiente encuentro nunca empieza desde el acta.','In live mode, pause to read commentary and fitness, or prepare substitutions. The next match never starts from the match report.'))+'</li></ul></details></article></div>';return true;
+    }
+    if(['news','press','conference'].includes(id))return newsroom141(id,c,wrap);
+    return false;
+  }
+  function bridge(id,c,area){
+    const panel=el('section','r14-room-core');panel.dataset.r14Panel=id;
+    const extend=[window.CT141Office??window.CT141Oficina,window.CT14Team,window.CT14Club,window.CT14Comp];
+    const handle=extend.find(mod=>mod?.render?.(id,c,panel));
+    const mounted=handle?true:readPanel(id,c,panel);
+    if(mounted){area.append(panel);host.classList.add('r14-native-replaced');return true;}
+    if(window.CTSeason14?.render){
+      const x=window.CTSeason14.render(id,c);
+      if(typeof x==='string'&&x.trim()){panel.innerHTML=x;area.append(panel);host.classList.add('r14-native-replaced');return true;}
+    }
+    return false;
+  }
+  const financeSelectors={
+    build:'.club79 > details:has([data-club79=build])',
+    staff:'.club79 > details:has([data-club79=hire],[data-club79=renew],[data-club79=fire])',
+    board:'.club79 > details:has(summary)',
+    socios:'.club79 > details:has([data-club79=advertise])',
+    sponsor:'.finance78-sponsors'
+  };
+  function nativeFocus(id,area){
+    if(id==='finance'){area.querySelector(':scope > .club79')?.classList.add('r14-room-hidden');area.querySelector('.finance78-sponsors')?.classList.add('r14-room-hidden');return;}
+    if(id in financeSelectors){
+      let block=area.querySelector(financeSelectors[id]);
+      if(id==='board')block=[...area.querySelectorAll('.club79 > details')].find(n=>/directiva|board/.test(n.firstElementChild?.textContent.toLowerCase()));
+      if(!block)return;
+      if(id==='sponsor'){area.querySelector(':scope > .club79')?.classList.add('r14-room-hidden');for(const x of area.querySelector('.finance78')?.children??[])if(x!==block)x.classList.add('r14-room-hidden');}
+      else {area.querySelector('.finance78')?.classList.add('r14-room-hidden');for(const x of area.querySelector('.club79')?.children??[])if(x!==block)x.classList.add('r14-room-hidden');}
+      if(block.tagName==='DETAILS'){block.open=true;block.classList.add('r14-feature-detail');}
+      return;
+    }
+    if(id==='training'||id==='contracts'||id==='specialism'){
+      const parent=[...area.querySelectorAll(':scope > details.readbox')].find(n=>/contratos|contracts/.test(n.firstElementChild?.textContent.toLowerCase()));
+      if(parent)parent.open=true;
+    }
+    if(id==='squad'||id==='lineup'){
+      for(const b of area.querySelectorAll('button[data-squad44-player]')){
+        const aria=b.getAttribute('aria-label')??b.textContent.trim();
+        if(!b.title)b.title=aria;
+      }
+    }
+    if(transferTop&&(id==='calendar'||id==='table')){
+      const v=id==='calendar'?'calendar':'table';
+      const q=host.querySelector('[data-comp62="tab"][data-value62="'+v+'"]');
+      if(q&&q.getAttribute('aria-pressed')!=='true'&&!host.dataset.r14Swapping){host.dataset.r14Swapping='1';q.click();queueMicrotask(()=>delete host.dataset.r14Swapping);}
+    }
+  }
+  function select(id){
+    if(id==='export'||id==='launcher'||id==='import'){
+      if(id!=='export')currentReport141=deferredReport141=lastStatement141=null;
+      document.querySelector(id==='export'?'#export04':'#home04')?.click();
+      if(id==='import')requestAnimationFrame(()=>{const q=document.querySelector('.ct-local-copies');if(q?.tagName==='DETAILS')q.open=true;document.querySelector('#restore04')?.focus({preventScroll:false});});
+      return;
+    }
+    if(id==='menu'){const home=host.querySelector('.hub45 .r14-directory');if(home&&!host.classList.contains('r14-hide-hub')){home.scrollIntoView({block:'start'});home.querySelector('[aria-expanded=true]')?.focus({preventScroll:true});return;}drawer=!drawer;host.querySelector(':scope > .r14-directory')?.remove();if(drawer){const q=directory(context(),false);host.querySelector('.r14-dock')?.after(q);q.scrollIntoView({block:'nearest'});}return;}
+    if(id==='home'){
+      pick=null;drawer=false;
+      if(typeof host.r14Go==='function')host.r14Go('next');
+      else (host.querySelector('[data-bank43=next]')??host.querySelector('[data-live42=backdesk],[data-live42=afterback68]'))?.click();
+      window.scrollTo(0,0);return;
+    }
+    const row=get(id);if(!row&&id!=='settings')return;
+    pick=id;drawer=false;if(row)group=row.g;transferTop=true;
+    const n=row?.native??'next', custom=n==='prep'&&typeof window.CT14Team?.render==='function';
+    if(typeof host.r14Go==='function'&&host.r14Go(custom?'next':n)!==false)return;
+    const old=host.querySelector('[data-bank43="'+n+'"]');
+    if(old){old.click();return;}
+    if(n==='prep'){const b=host.querySelector('[data-live42=open]');if(b){b.click();return;}}
+    host.querySelector('.hub45-desk')?.removeAttribute('data-r14-wired');
+    schedule();
+  }
+  function paint(){
+    const desk=host.querySelector(':scope > .hub45-desk');
+    const prep=host.querySelector(':scope > .prep45a');
+    const dialog=host.querySelector(':scope > .after68');
+    if(!desk&&!prep&&!dialog){
+      host.classList.remove('r14-native-replaced');
+      if(!host.children.length){pick=null;currentReport141=deferredReport141=lastStatement141=null;}
+      return;
+    }
+    if(!desk){host.classList.remove('r14-native-replaced');return;}
+    if(desk.dataset.r14Wired)return;
+    const c=context(); if(!c.state){schedule();return;}
+    host.classList.add('r14-career','estadio27-sede');
+    host.classList.remove('r14-native-replaced');
+    desk.dataset.r14Wired='1';
+    for(const x of host.querySelectorAll(':scope > .r14-directory,:scope > .r14-dock,:scope > .r14-room-title'))x.remove();
+    const native=desk.dataset.area45;
+    const item=get(pick);
+    if(native==='next'&&pick&&item&&!['next','prep'].includes(item.native)&&!transferTop)pick=null;
+    if(native!=='next'&&!pick){
+      pick={squad:'lineup',academy:'academy',market:'market',finance:'finance',inbox:'phone',story:'trophies',competitions:'table',tribuna:'press'}[native]??null;
+    }
+    const active=get(pick),isHome=native==='next'&&!pick;
+    host.dataset.r141Room=isHome?'hq':pick??native;
+    if(active)group=active.g;
+    const oldnav=desk.querySelector(':scope > nav');oldnav?.classList.add('r14-original-nav');if(oldnav)oldnav.hidden=true;
+    const d=dock(isHome); host.prepend(d);
+    if(isHome){
+      decorateHome(c);
+      (host.querySelector('.r14-cup-note')??host.querySelector('.r14-scoreline'))?.after(directory(c,true));
+    }else{
+      const name=pick==='settings'?tr('Ajustes y respaldo','Settings and backup'):active?label(active):tr('Tu club','Your club');
+      const tag=active?tr(groups[active.g].es,groups[active.g].en):tr('Tu club','Your club');
+      const title=el('header','r14-room-title','<div>'+cta('home',tr('Sede','Clubhouse'),'back')+'<p>'+esc(tag)+' · '+esc(c.name(c.state.clubId))+'</p><h2 tabindex="-1">'+esc(name)+'</h2></div>'+icon(active?.icon??'gear'));
+      title.style.setProperty('--room',groups[active?.g]?.color??'#e4b778');
+      desk.before(title);host.querySelector(':scope > .hub45-subhead')?.classList.add('r14-room-hidden');
+      if(native==='next')host.classList.add('r14-hide-hub');else host.classList.remove('r14-hide-hub');
+      if(pick&&!bridge(pick,c,desk))nativeFocus(pick,desk);
+      if(transferTop){window.scrollTo(0,0);title.querySelector('h2')?.focus({preventScroll:true});}
+    }
+    if(isHome)host.classList.remove('r14-hide-hub');
+    transferTop=false;
+  }
+  function schedule(){if(updateQueued)return;updateQueued=true;requestAnimationFrame(()=>{updateQueued=false;paint();});}
+  new MutationObserver(schedule).observe(host,{childList:true,subtree:false});
+  host.addEventListener('click',e=>{
+    if(e.target.closest('[data-live42=afterback68],[data-live42=backdesk],[data-live42=kickoff],[data-live42=quick64]')){pick=null;drawer=false;}
+  },true);
+  host.addEventListener('click',e=>{
+    const g=e.target.closest('[data-r14group]');
+    if(g&&groups[g.dataset.r14group]){
+      group=g.dataset.r14group;
+      const shell=g.closest('.r14-directory'),replace=directory(context(),true);
+      shell.replaceWith(replace);replace.querySelector('[data-r14group="'+group+'"]')?.focus({preventScroll:true});return;
+    }
+    const d=e.target.closest('[data-r14to]');if(d)select(d.dataset.r14to);
+  });
+  schedule();
+})();
