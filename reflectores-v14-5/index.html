@@ -4342,7 +4342,7 @@ function live(host,s,r,m,view,ctx={}){
   if(bench.textContent!==title)bench.textContent=title;
  }
  const order=(r.focus?.m??m).league.instruction145,button=host.querySelector('.match27-main [data-live42=orders145]');
- if(button){const label=order?orderNames145[order.id]+' · '+Math.min(15,Math.max(0,Math.ceil(order.until-m.minute-1e-7)))+'′':'Instrucciones';if(button.textContent!==label)button.textContent=label;button.dataset.on=String(!!order);}
+ if(button){const label=order?orderNames145[order.id]+' · '+Math.min(15,Math.max(0,Math.ceil(order.until-(r.focus?.m??m).minute-1e-7)))+'′':'Instrucciones';if(button.textContent!==label)button.textContent=label;button.dataset.on=String(!!order);}
  const panel=host.querySelector('.est-live-screen'),phase=host.dataset.flow70==='true';
  updateFlow(host,panel,m,teams,f,phase,!!ctx.paused);
  const phaseBadge=host.querySelector('#mode70');if(phaseBadge&&host.dataset.flow70==='false'&&host.dataset.estChance&&!m.done){const text=familyLabels[host.dataset.estChance]||'Jugada destacada';if(phaseBadge.textContent!==text)phaseBadge.textContent=text;}
@@ -20519,7 +20519,7 @@ function mountLive42(host,locale,{unified=false,laboratory=false,loadOnly=false,
   if(!copy66)return unify64?openCandidate64(raw):loadLive42(raw);
   const x=openIdentityCopy16(raw,api16);return {...x.opened,identity16:x.profile};
  };
- const put=()=>{if(external05){if(s)external05.onChange?.({state:s,day:r,archive:archive68,reportId:after68?.id??null,desk:deskOnly44,goals:r?.focus?{fixtureId:r.focus.f.id,shown:[...scoredLive76]}:null});return;}if(laboratory||candidate60||lab73)return;try{
+ const put=()=>{if(external05){if(s)external05.onChange?.({checkpoint145:!!voluntaryPause68||mode==="pause",state:s,day:r,archive:archive68,reportId:after68?.id??null,desk:deskOnly44,goals:r?.focus?{fixtureId:r.focus.f.id,shown:[...scoredLive76]}:null});return;}if(laboratory||candidate60||lab73)return;try{
   if(unified){
    const raw=save64();
    pendingWrite44={raw,compress:career77||s?.edition55===true,at:++saveCount44};refreshSave44();
@@ -21887,7 +21887,7 @@ function mountLive42(host,locale,{unified=false,laboratory=false,loadOnly=false,
    }else if(id==='action-close46'&&laboratory){actionOpen46=false;show();}
    else if(id==='free-clear46'&&laboratory){chosen=null;kind=null;labMessage46='';pitch.inspect(null);pitch.tactical(r.focus.m,readGame(r.focus.m));show();}
    else if(paced60&&id==='play'&&mode!=='pause'&&control){
-    control.paused=!control.paused;voluntaryPause68=control.paused;if(globalThis.EstadioDemo)host.dataset.estPaused=String(control.paused);
+    control.paused=!control.paused;voluntaryPause68=control.paused;if(control.paused&&experience27)put();if(globalThis.EstadioDemo)host.dataset.estPaused=String(control.paused);
     const b=host.querySelector('.deck44-transport');if(b){b.setAttribute('aria-label',t(control.paused?'play':'pause'));if(experience27)b.querySelector('b').textContent=control.paused?'▶':'Ⅱ';else b.querySelector('b').innerHTML=icon46(control.paused?'play':'pause');b.querySelector('small').textContent=control.paused?tr('Seguir','Resume'):tr('Pausa','Pause');}
     const phase=host.querySelector('#ink46-phase');if(phase)phase.textContent=control.paused?tr('Pausa visual','Playback paused'):tr('En juego','Live');return;
    }else if(['play','step','fast'].includes(id)){
@@ -21942,8 +21942,7 @@ function mountLive42(host,locale,{unified=false,laboratory=false,loadOnly=false,
    if(key==='tab145'){tab145=v;bench45();return;}
    if(key==='order145'){
     configureMatchday42(r,'order145',v);
-    const current145=r.focus.m.league.instruction145;
-    if(current145&&pendingPublic75?.match)current145.until=pendingPublic75.match.minute+15;
+
     put();show(true);closePlayer45();return;
    }
    if(key==='visual67'){
@@ -23580,7 +23579,7 @@ function open(s){
    session=v;
    // A finished official date or an explicitly chosen statement is saved
    // immediately. Mid-match refreshes keep the original debounce.
-   if(important)void save(v);else auto();
+   if(important||v.checkpoint145||v.day?.actions?.at(-1)?.[0]==='order145')void save(v);else auto();
   },onExit:v=>{if(v?.state)session=v;home();}});
   save();window.scrollTo(0,0);
  }catch(e){
