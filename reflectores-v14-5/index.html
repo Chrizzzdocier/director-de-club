@@ -3916,6 +3916,8 @@ body #host04.est-live:not([data-half27])>.cmp42-score{height:59px!important}
 .incident145{padding:6px;font-size:12px}
 }
 @media(prefers-reduced-motion:reduce){#host04.est-live .match27-goal .est-goal-burst,.incident145{animation:none!important}}
+.incident145.finish145{bottom:5%;padding:6px 14px;gap:7px;font-size:clamp(11px,1vw,17px);border:1px solid #ffffff47;border-radius:30px;animation-duration:.09s}
+.incident145.finish145:before{background:#ffd76b;width:7px;height:7px;border-radius:50%;box-shadow:0 0 9px #ffc949}
 </style></head>
 <body><a class="skip" href="#portada">Saltar a la portada</a>
 <style>.ct-local-copies{margin-top:12px;color:#eef3e8;font-size:.85rem}.ct-local-copies summary{display:flex;align-items:center;min-height:44px;cursor:pointer;color:#dcf1a8}.ct-local-copies button{min-height:44px;margin:.2rem}.ct-local-copies input{color:#fff;width:min(100%,340px);min-height:44px}.ct-local-copies label{display:block;margin-top:.4rem}.ct-local-copies [hidden]{display:none!important}</style><header class="cttop"><span aria-hidden="true">CT</span><div><strong>Cancha de Tinta</strong><small>Carrera integral · R14.5</small></div></header>
@@ -4339,8 +4341,8 @@ function live(host,s,r,m,view,ctx={}){
   const title='Alineación';
   if(bench.textContent!==title)bench.textContent=title;
  }
- const order=m.league.instruction145,button=host.querySelector('.match27-main [data-live42=orders145]');
- if(button){const label=order?orderNames145[order.id]+' · '+Math.max(0,Math.ceil(order.until-m.minute))+'′':'Instrucciones';if(button.textContent!==label)button.textContent=label;button.dataset.on=String(!!order);}
+ const order=(r.focus?.m??m).league.instruction145,button=host.querySelector('.match27-main [data-live42=orders145]');
+ if(button){const label=order?orderNames145[order.id]+' · '+Math.min(15,Math.max(0,Math.ceil(order.until-m.minute-1e-7)))+'′':'Instrucciones';if(button.textContent!==label)button.textContent=label;button.dataset.on=String(!!order);}
  const panel=host.querySelector('.est-live-screen'),phase=host.dataset.flow70==='true';
  updateFlow(host,panel,m,teams,f,phase,!!ctx.paused);
  const phaseBadge=host.querySelector('#mode70');if(phaseBadge&&host.dataset.flow70==='false'&&host.dataset.estChance&&!m.done){const text=familyLabels[host.dataset.estChance]||'Jugada destacada';if(phaseBadge.textContent!==text)phaseBadge.textContent=text;}
@@ -4445,7 +4447,11 @@ function restore145(m){
 }
 function incidentText145(e,m){
  const red=e.discipline==='red',inj=e.injury||e.type==='injuryExit';
- if(!red&&!inj)return '';
+ if(!red&&!inj){
+  if(!e.shotTrace||e.ballLeg==='strike')return '';
+  const h=e.shotTrace.end?.z??0;
+  return ({save:'Atajada',rebound:'¡Balón suelto!',post:'¡Al poste!',shotBlock:'Bloqueo',out:h>2.44?'Por arriba':'Desviado',corner:'Desvío a córner'})[e.type]??'';
+ }
  const id=e.injury?.id??e.offender??e.actor;
  const p=Object.values(m.teams).flatMap(t=>t.players).find(p=>p.id===id);
  return (red?'Tarjeta roja':e.type==='injuryExit'?'Sale por lesión':'Entran los médicos')+' · '+(p?.name??'Atención en cancha');
@@ -4454,17 +4460,17 @@ function incident145(host,e,m){
  const parent=host.querySelector('.cmp42-pitch');if(!parent)return;
  parent.querySelector('.incident145')?.remove();
  const message=incidentText145(e,m);if(!message)return;
- const node=document.createElement('div');node.className='incident145 '+(e.discipline==='red'?'red':'med');
+ const node=document.createElement('div');node.className='incident145 '+(e.discipline==='red'?'red':e.injury||e.type==='injuryExit'?'med':'finish145');
  node.setAttribute('role','status');node.textContent=formatMinute(e)+'  '+message;parent.append(node);
 }
 const buttons145=(key,values,active)=>'<div class="choices145">'+Object.entries(values).map(([v,label])=>'<button type="button" data-seg44="'+key+'" data-value44="'+v+'" aria-pressed="'+(v===active)+'">'+label+'</button>').join('')+'</div>';
 const nav145=tab=>buttons145('tab145',{once:'Once y banca',plan:'Plan de juego',orders:'Instrucciones'},tab);
-function sheet145(m,tab,tabs){
+function sheet145(m,tab,tabs,clock){
  const L=m.league,o=L.instruction145;
  const title=tab==='orders'?'Instrucciones':'Alineación';
- const header='<section class="ct-bench-window" role="dialog" aria-label="'+title+'"><header><div><small>DESDE LA BANDA · '+Math.floor(m.minute)+'′</small><h2>'+title+'</h2></div><button data-live42="closeprofile" aria-label="Cerrar">×</button></header>'+tabs+'<div class="sheet145">';
+ const header='<section class="ct-bench-window" role="dialog" aria-label="'+title+'"><header><div><small>DESDE LA BANDA · '+(clock??Math.floor(m.minute)+'′')+'</small><h2>'+title+'</h2></div><button data-live42="closeprofile" aria-label="Cerrar">×</button></header>'+tabs+'<div class="sheet145">';
  const foot='</div><footer><button data-live42="closeprofile">Volver al partido</button></footer></section>';
- const info=o?'<p class="order145">'+orderNames145[o.id]+' · Quedan '+Math.max(0,Math.ceil(o.until-m.minute))+' minutos. Al terminar vuelve el plan previo.</p>':'';
+ const info=o?'<p class="order145">'+orderNames145[o.id]+' · Quedan '+Math.min(15,Math.max(0,Math.ceil(o.until-m.minute-1e-7)))+' minutos. Al terminar vuelve el plan previo.</p>':'';
  if(tab==='orders')return header+info+'<h3>Próximos 15 minutos</h3><p>Una orden sustituye a la anterior. El reloj se reanuda con Seguir.</p>'+buttons145('order145',{
  press:'Presión alta<small>Adelantar el bloque. Búsqueda de tiro +20% propia y +10% rival. Desgaste +10%.</small>',
  defend:'Repliegue<small>Proteger el área. Búsqueda de tiro −13% propia y −18% rival. Desgaste −4%.</small>',
@@ -4500,7 +4506,7 @@ function bench(m,o){
  };
  const valid=left>0&&x&&y&&!reserved.has(x.id)&&!reserved.has(y.id)&&!['keeper','unavailable'].includes(o.compat(x,y));
  const tab=o.tab145??'once',tabs=nav145(tab);
- if(tab!=='once')return sheet145(m,tab,tabs);
+ if(tab!=='once')return sheet145(m,tab,tabs,o.clock145);
  return '<section class="ct-bench-window" data-pick-step="'+(x?'in':'out')+'" role="dialog" aria-label="Alineación"><header><div><small>CUERPO TÉCNICO · '+left+' disponibles · '+queue.length+' preparados</small><h2>Alineación</h2></div><button data-live42="closeprofile" aria-label="Cerrar alineación">×</button></header>'+tabs+(queue.length?'<div class="ct-queued-sub">'+queue.map(q=>'<span>✓ '+esc(t.players.find(p=>p.id===q.outId)?.name)+' → '+esc(t.players.find(p=>p.id===q.inId)?.name)+'</span>').join('')+'<small>Se aplican al continuar. Puedes preparar más o cerrar.</small></div>':'')+'<div class="ct-bench-grid"><section class="ct-bench-out"><h3>En cancha · elige quién sale</h3><div class="ct-bench-list">'+t.players.filter(p=>t.xi.includes(p.id)).map(p=>row(p,true)).join('')+'</div></section><section class="ct-bench-in"><h3>Banquillo · '+(x?'sale '+esc(x.name)+' · '+esc(positionsES[roleOf(x)]??roleOf(x))+(y?' → '+esc(y.name):''):'selecciona un titular')+'</h3>'+(x?'<button class="ct-other-starter" type="button" data-live42="bench68-other">← Elegir otro titular</button>':'')+'<div class="ct-bench-list bench69-options">'+t.players.filter(p=>!t.xi.includes(p.id)).map(p=>row(p,false)).join('')+'</div></section></div><footer><span><i class="green">● Natural</i> <i class="yellow">● Adaptado</i> <i class="red">● Fuera de puesto</i><small>Compatibilidad posicional, no predicción de rendimiento.</small></span>'+ (m.pendingSub?'<button data-live42="bench68-cancel">Cancelar preparados</button>':'')+'<button class="ct-confirm" data-live42="sub" '+(valid?'':'disabled')+'>'+(valid?'Confirmar '+esc(x.name.split(' ').at(-1))+' → '+esc(y.name.split(' ').at(-1)):left?'Selecciona dos jugadores':'Cambios preparados')+'</button></footer></section>';
 }
 // Visual-only pursuit: no ball ownership, match events, contacts, or statistics altered.
@@ -4674,7 +4680,12 @@ function create(svg,teams,roster,point,scale){
    }
    ctx.drawImage(q.image,x+lean*k-w/2,y-raise*k-h*25/52,w,h);
   }
-  const [x,y]=point(frame.ball),by=y+(lift||0);ctx.drawImage(ballShadow,x-6,y-1,12,7);
+  let [x,y]=point(frame.ball),by=y+(lift||0);
+  if(!flash&&line?.type==='out'&&line.ballLeg==='settle'){
+   const u=last.progress,drift=u*(2-u);
+   x+=(frame.ball.y<50?-1:1)*33*drift;
+   by=y-6.3*Math.max(0,(line.shotTrace?.end?.z??0)*(1-u*u));
+  }ctx.drawImage(ballShadow,x-6,y-1,12,7);
   if(flash){
    if(celebrate)for(let j=0;j<44;j++){
     const u=(j*137)%1200,v=time*(380+j%13*21)-(j*23%230);
@@ -21344,7 +21355,8 @@ function mountLive42(host,locale,{unified=false,laboratory=false,loadOnly=false,
   if(experience27&&globalThis.EstadioDemo?.bench){
    const ui=host.querySelector('#u43-player'),grades=m.events.length?gradeMatch(m.teams,m.events,Math.max(1,m.minute)):null;
    if(x&&benchIn44&&['unavailable','keeper'].includes(benchChoice68(m,x.id,benchIn44)))benchIn44=null;
-   const next=EstadioDemo.bench(m,{tab145,out:benchOut44,in:benchIn44,grades,remaining:statusBench68(m).remaining,ability:playerOVR,compat:(a,b)=>benchChoice68(m,a.id,b.id)});
+   const clock145=leagueClock(pendingPublic75?.match??m);
+   const next=EstadioDemo.bench(m,{clock145:EstadioDemo.formatMinute({minute:clock145.minute,added:clock145.extra}),tab145,out:benchOut44,in:benchIn44,grades,remaining:statusBench68(m).remaining,ability:playerOVR,compat:(a,b)=>benchChoice68(m,a.id,b.id)});
    if(ui.__benchR5!==next||!ui.hasChildNodes())ui.innerHTML=next;
    ui.__benchR5=next;
    host.dataset.benchR5='open';
@@ -21929,7 +21941,10 @@ function mountLive42(host,locale,{unified=false,laboratory=false,loadOnly=false,
    const key=seg.dataset.seg44,v=seg.dataset.value44;
    if(key==='tab145'){tab145=v;bench45();return;}
    if(key==='order145'){
-    configureMatchday42(r,'order145',v);put();show(true);closePlayer45();return;
+    configureMatchday42(r,'order145',v);
+    const current145=r.focus.m.league.instruction145;
+    if(current145&&pendingPublic75?.match)current145.until=pendingPublic75.match.minute+15;
+    put();show(true);closePlayer45();return;
    }
    if(key==='visual67'){
     if(features67&&options70.includes(v)){visual67=v;host.dataset.visualMode67=v;for(const b of seg.parentElement.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b===seg));try{prefs46.setItem('visual67',v);}catch{}}
