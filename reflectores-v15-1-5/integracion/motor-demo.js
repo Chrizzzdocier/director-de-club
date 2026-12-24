@@ -12107,7 +12107,7 @@ function closeMatchday42(s,r){
     const first=g.first,diff=official.homeGoals-official.awayGoals+(first?first.awayGoals-first.homeGoals:0),homeWon=diff?diff>0:official.homePenalties>official.awayPenalties;
     for(const [id,win] of [[g.f.home,homeWon],[g.f.away,!homeWon]])competitionPrize52(post.world40,g.f,id,cupRoundMoney52(g.f.tournamentId,g.f.round,g.f.stage,win),win);
    }
-   post.actas43.push({id:g.f.id,date:r.date,tournamentId:g.f.tournamentId,players:rec.players.filter(p=>p.goals>0||p.clubId===s.clubId).map(p=>({id:p.id,clubId:p.clubId,goals:p.goals,minutes:p.minutes,performance:{rating:p.performance?.rating??null}}))});
+   post.actas43.push({id:g.f.id,date:r.date,tournamentId:g.f.tournamentId,players:rec.players.filter(p=>p.goals>0||p.assists>0||p.clubId===s.clubId).map(p=>({id:p.id,clubId:p.clubId,goals:p.goals,assists:p.assists??0,minutes:p.minutes,performance:{rating:p.performance?.rating??null}}))});
   }
  }
  for(const p of Object.values(s.revision43?roster43(s,r.date):makeClubs42(s.profile)).flatMap(c=>c.players))if(!played.has(p.id)&&days>0){
@@ -14044,7 +14044,7 @@ function renderPressBlock68(press,locale='es',previousAnswer=null){
  const tweet=(i,idx)=>{
   const h=Array.from(String(i.id||i.text)).reduce((a,c)=>((a*31)+c.charCodeAt(0))>>>0,19);
   const [handle,ini,col]=handles[(h+idx)%handles.length];
-  const mins=2+((h+idx*7)%19), replies=4+(h%27), reposts=9+((h>>2)%64), likes=34+((h>>4)%290);
+  const mins=2+((h+idx*7)%19), replies=Math.max(0,Math.round(4+(h%27))), reposts=Math.max(0,Math.round(9+((h>>>2)%64))), likes=Math.max(0,Math.round(34+((h>>>4)%290)));
   const badge=toneMap[i.tone]?.[en?1:0]??'';
   return '<li class="r150-tweet" data-tone="'+esc68(i.tone||'mixed')+'"><div class="r150-tw-head"><span class="r150-tw-av" style="--av:'+col+'">'+ini+'</span><div class="r150-tw-who"><b>'+esc68(i.author)+'</b><small>'+handle+' · '+tr('hace '+mins+' min',mins+'m ago')+'</small></div>'+(badge?'<span class="r150-tw-tag">'+esc68(badge)+'</span>':'')+'</div><p>'+esc68(i.text)+'</p><footer class="r150-tw-meta"><span>💬 '+replies+'</span><span>↻ '+reposts+'</span><span>♥ '+likes+'</span></footer></li>';
  };
@@ -14562,7 +14562,21 @@ function renderResult27(a,{locale='es',name=id=>id,label=id=>id,playerName=()=>n
  const mood={champion:t('Campeones','Champions'),eliminated:t('Fin del camino','Cup run ends'),win:t('Victoria','Victory'),loss:t('Derrota','Defeat'),draw:t('Empate','Draw')};
  const crestFor=id=>crest(id)||'<span class="result27-initial">'+n(id).slice(0,2)+'</span>';
  const goals=(a.chronology??[]).filter(e=>e.kind==='goal');
- const scorers=id=>goals.filter(e=>e.club===id).map(e=>'<li><time>'+time(e)+'</time><div><strong>'+p(e)+'</strong>'+(e.assist?'<small>'+t('Asist. ','Assist: ')+p(e.assist)+'</small>':'')+'</div></li>').join('');
+ const scorers=id=>{
+  const list=goals.filter(e=>e.club===id), groups=[], index=new Map();
+  for(const e of list){
+   const key=String(e.playerId??p(e));
+   if(!index.has(key)){const g={name:p(e),mins:[],assists:[]};index.set(key,g);groups.push(g);}
+   const g=index.get(key);g.mins.push(time(e));
+   if(e.assist)g.assists.push(p(e.assist));
+  }
+  return groups.map(g=>{
+   const counts=new Map();
+   for(const a of g.assists)counts.set(a,(counts.get(a)||0)+1);
+   const note=[...counts].map(([n,c])=>c>1?n+' ×'+c:n).join(', ');
+   return '<li class="ct1515-goal"><div><strong>'+g.name+'</strong><span class="ct1515-mins">'+g.mins.map(m=>'<time>'+m+'</time>').join('')+'</span>'+(note?'<small>'+t('Asist. ','Assist: ')+note+'</small>':'')+'</div></li>';
+  }).join('');
+ };
  const team=id=>'<div class="result27-team"><i aria-hidden="true">'+crestFor(id)+'</i><strong>'+n(id)+'</strong><ul>'+scorers(id)+'</ul></div>';
  const stats=statLabels.filter(([k])=>Number.isFinite(a.stats?.[x.home]?.[k])||Number.isFinite(a.stats?.[x.away]?.[k])).map(([k,es,en])=>{
   const h=a.stats[x.home]?.[k],v=a.stats[x.away]?.[k],sum=(h??0)+(v??0);
@@ -15457,7 +15471,33 @@ function mountLive42(host,locale,{unified=false,laboratory=false,loadOnly=false,
    const linked=(rows,key)=>[...rows].filter(x=>Number.isFinite(x[key])&&x[key]>0).sort((a,b)=>b[key]-a[key]||b.appearances-a.appearances||a.name.localeCompare(b.name,locale)).slice(0,3);
    const block=(key,title)=>{const rows=linked(currentOwn,key);return '<section><h4>'+title+'</h4>'+(rows.length?'<ol>'+rows.map(x=>'<li><span>'+esc(aliasFor16(x.id,x.name))+' <small>'+x.appearances+' '+tr('PJ','apps')+'</small></span><strong>'+(key==='mean'?x.mean.toFixed(1):x[key]+(key==='minutes'?'′':''))+'</strong></li>').join('')+'</ol>':'<p>'+tr('Aún no hay registros.','No records yet.')+'</p>')+'</section>';};
    const badge={win:tr('V','W'),draw:tr('E','D'),loss:tr('D','L')};
-   body='<div class="hub45-stats"><div class="hub45-ranks">'+rank.map(([k,x])=>'<p><strong>'+t(k)+'</strong> · '+(x?.played?x.rank+'º · '+x.points+' '+t('p')+' · '+x.played+' '+t('gp'):tr('Sin partidos disputados','No matches played'))+'</p>').join('')+'</div><section><h4>'+tr('Últimos resultados del club','Latest club results')+'</h4>'+(marks.length?'<ol class="hub45-form">'+marks.map(x=>'<li><strong class="'+x.result+'">'+badge[x.result]+'</strong><span>'+esc(x.rival)+'</span><strong>'+x.a+'–'+x.b+'</strong><time datetime="'+esc(x.date)+'">'+esc(x.date)+'</time></li>').join('')+'</ol>':'<p>'+tr('Juega la primera jornada para ver el rendimiento.','Play your first matchday to see performance.')+'</p>')+'</section><div class="hub45-leaders">'+block('mean',tr('Mejor nota media','Highest average rating'))+block('goals',tr('Goleadores','Goalscorers'))+block('minutes',tr('Minutos disputados','Minutes played'))+'</div><small>'+tr('Registros oficiales de este club en el año deportivo; las notas medias solo incluyen partidos con nota.','Official records for this club in the sporting year; average ratings use rated matches only.')+'</small></div>';
+   body='<div class="hub45-stats"><div class="hub45-ranks">'+rank.map(([k,x])=>'<p><strong>'+t(k)+'</strong> · '+(x?.played?x.rank+'º · '+x.points+' '+t('p')+' · '+x.played+' '+t('gp'):tr('Sin partidos disputados','No matches played'))+'</p>').join('')+'</div><section><h4>'+tr('Últimos resultados del club','Latest club results')+'</h4>'+(marks.length?'<ol class="hub45-form">'+marks.map(x=>'<li><strong class="'+x.result+'">'+badge[x.result]+'</strong><span>'+esc(x.rival)+'</span><strong>'+x.a+'–'+x.b+'</strong><time datetime="'+esc(x.date)+'">'+esc(x.date)+'</time></li>').join('')+'</ol>':'<p>'+tr('Juega la primera jornada para ver el rendimiento.','Play your first matchday to see performance.')+'</p>')+'</section><div class="hub45-leaders">'+block('mean',tr('Mejor nota media','Highest average rating'))+block('goals',tr('Goleadores','Goalscorers'))+block('minutes',tr('Minutos disputados','Minutes played'))+'</div><small>'+tr('Registros oficiales de este club en el año deportivo; las notas medias solo incluyen partidos con nota.','Official records for this club in the sporting year; average ratings use rated matches only.')+'</small></div>'+'<div class="ct1515-stats"><h4>'+tr('Tablas de la temporada','Season tables')+'</h4>'+(()=>{
+    const agg=new Map();
+    for(const acta of (s.actas43??[]))for(const p of acta.players??[]){
+      const row=agg.get(p.id)??{id:p.id,club:p.clubId,goals:0,assists:0,apps:0,rated:0,sum:0,name:s.world40?.people?.[p.id]?.name??p.id};
+      row.goals+=p.goals||0;row.assists+=p.assists||0;if((p.minutes||0)>0)row.apps++;
+      if(Number.isFinite(p.performance?.rating)){row.rated++;row.sum+=p.performance.rating;}
+      agg.set(p.id,row);
+    }
+    const rows=[...agg.values()];
+    const table=(title,list,val)=>'<section><h4>'+title+'</h4>'+(list.length?'<table><thead><tr><th>#</th><th>'+tr('Jugador','Player')+'</th><th>'+tr('Club','Club')+'</th><th></th></tr></thead><tbody>'+list.map((x,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(x.name)+'</td><td>'+esc(name(x.club))+'</td><td>'+val(x)+'</td></tr>').join('')+'</tbody></table>':'<p>'+tr('Aún no hay registros.','No records yet.')+'</p>')+'</section>';
+    const top=(key,min)=>rows.filter(x=>key==='mean'?x.rated>=min:x[key]>0).sort((a,b)=>(key==='mean'?b.sum/b.rated-a.sum/a.rated:b[key]-a[key])||a.name.localeCompare(b.name)).slice(0,8);
+    const sheets=new Map();
+    const fx=new Map([...(tt.season?.fixtures??[]),...Object.values(tt.status?.tournaments??{}).flatMap(x=>x.playoffs?.fixtures??[])].map(f=>[f.id,f]));
+    for(const r0 of s.results??[]){
+      const f=fx.get(r0.id)||r0; const r={...r0,home:r0.home||f.home,away:r0.away||f.away};
+      if(!r.home||!r.away)continue;
+      if(r.awayGoals===0)sheets.set(r.home,(sheets.get(r.home)||0)+1);
+      if(r.homeGoals===0)sheets.set(r.away,(sheets.get(r.away)||0)+1);
+    }
+    const sheetRows=[...sheets].map(([club,n])=>({name:name(club),club,n})).sort((a,b)=>b.n-a.n).slice(0,8);
+    const youth=Object.entries(s.world40?.dt146?.youth??{}).map(([pid,v])=>({name:s.world40?.people?.[pid]?.name??pid,club:s.world40?.people?.[pid]?.clubId??'',xp:v?.xp||0,games:v?.games||0})).sort((a,b)=>b.xp-a.xp).slice(0,6);
+    return table(tr('Goleadores','Goalscorers'),top('goals',0),x=>x.goals)
+      +table(tr('Asistencias','Assists'),top('assists',0),x=>x.assists)
+      +table(tr('Nota media','Average rating'),top('mean',1),x=>(x.sum/x.rated).toFixed(1))
+      +'<section><h4>'+tr('Portería en cero · clubes','Clean sheets · clubs')+'</h4>'+(sheetRows.length?'<table><tbody>'+sheetRows.map((x,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(x.name)+'</td><td>'+x.n+'</td></tr>').join('')+'</tbody></table>':'<p>'+tr('Aún no hay registros.','No records yet.')+'</p>')+'</section>'
+      +'<section><h4>'+tr('Sub-19 · desarrollo','Under-19 · development')+'</h4>'+(youth.length?'<table><tbody>'+youth.map((x,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(x.name)+'</td><td>'+x.xp+'</td></tr>').join('')+'</tbody></table>':'<p>'+tr('Sin partidos Sub-19 registrados.','No under-19 matches recorded.')+'</p>')+'</section>';
+   })()+'</div>';
   }
   else if(bankSection==='finance'&&w.finance78){
    body=renderFinance78(w,{locale,date:dateWorld,message:sponsorMessage78})+(w.club79?renderClub79(w.club79,{locale,date:dateWorld,cash:x=>moneyText78(x,currency78(),locale),name,ownedId:s.clubId}):'');
