@@ -892,3 +892,8 @@ body.uk04 #wrapped04>.career-actions{padding-bottom:calc(14px + env(safe-area-in
 #host04 .ct1515-stats td:last-child,#host04 .ct1515-stats th:last-child{text-align:right;font-variant-numeric:tabular-nums}
 #host04 .ct1515-stat-tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
 #host04 .ct1515-stat-tabs button{flex:0 0 auto;border-radius:999px;padding:6px 10px;background:#12242c;border:1px solid #31515c;color:#dcebe7;font-weight:800;font-size:.72rem}
+
+#host04 .mail62,#host04 .mail62-list,#host04 .mail62-list>*{min-width:0!important;max-width:100%!important}
+#host04 .mail62-head,#host04 .ct1515-metrics,#host04 .mail62-tools{max-width:100%;min-width:0;box-sizing:border-box}
+#host04 .mail62-tools{flex-wrap:wrap}
+#host04 .mail63-streams{max-width:100%;overflow-x:auto}
