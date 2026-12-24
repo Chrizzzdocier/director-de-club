@@ -853,3 +853,42 @@ body.uk04 #wrapped04:has(>#host04.r14-career:not([data-screen63=match]))>.career
 .mobile147 .chat147{max-height:42vh}
 
 #host04 .mail63-streams>div{flex-wrap:nowrap!important}
+
+
+/* R15.1.5 · postpartido, planes, sede y Diag */
+body #host04 .intervalo-result button.result27-back,
+body #host04 .intervalo-result .result27-back{position:static!important;display:inline-flex!important;background:#16242c!important;color:#e7f3f6!important;border:1px solid #3d6270!important;border-radius:999px!important}
+#host04 .result27-next{margin-bottom:calc(18px + env(safe-area-inset-bottom,0px));padding-bottom:8px}
+#host04 .result27-team ul{display:grid;gap:6px;margin:8px 0 0;padding:0;list-style:none}
+#host04 .ct1515-goal{display:block}
+#host04 .ct1515-mins{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}
+#host04 .ct1515-mins time{display:inline-flex;padding:1px 6px;border-radius:999px;background:#b7ff5e1a;border:1px solid #b7ff5e55;color:#d8ff9a;font-size:.68rem;font-variant-numeric:tabular-nums;font-weight:800}
+#host04 .ct14-plan-file{min-width:0!important;overflow:hidden!important;box-sizing:border-box!important}
+#host04 .ct14-plan-file .r149-semaphore,#host04 .r149-semaphore{max-width:100%!important;white-space:normal!important;overflow:hidden;box-sizing:border-box}
+#host04 .ct14-plan-file small,#host04 .r149-plan-metrics{max-width:100%;overflow-wrap:anywhere;white-space:normal!important}
+#host04 .r14-scoreline.r141-scoreline{gap:6px!important}
+#host04 .r14-scoreline .r141-signal{min-height:0!important;padding:6px 7px!important}
+#host04 .ct1515-assistant{margin:8px 0 10px;padding:10px;border-radius:14px;background:linear-gradient(160deg,#13222a,#0b1519);border:1px solid #29444f}
+#host04 .ct1515-assistant header small{color:#b7ff5e;letter-spacing:.08em;text-transform:uppercase;font-size:.66rem;font-weight:800}
+#host04 .ct1515-assistant h3{margin:2px 0 8px;font-size:1rem}
+#host04 .ct1515-assistant>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#host04 .ct1515-assistant article{min-width:0;padding:7px 8px;border-radius:10px;background:#0e1c22;border:1px solid #29444f}
+#host04 .ct1515-assistant small{display:block;color:#8eabb6;font-size:.64rem;text-transform:uppercase}
+#host04 .ct1515-assistant b{display:block;margin-top:2px;font-size:.8rem;overflow-wrap:anywhere}
+#ct1512-diag-mini{display:none!important}
+
+body #host04 .intervalo-result header.result27-head button.result27-back{display:none!important}
+body.uk04 #wrapped04>.career-actions{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))!important}
+@media(max-width:460px){
+ #host04 .ct14-team .ct14-plan-file{display:grid!important;grid-template-columns:minmax(0,1fr)!important;width:100%!important;max-width:100%!important;min-width:0!important;flex:1 1 100%!important}
+ #host04 .ct14-plan-file .r149-semaphore{display:flex!important;width:100%!important;max-width:100%!important;justify-content:flex-start;white-space:normal!important;font-size:.68rem!important;padding:3px 6px!important}
+ #host04 .ct14-plan-file .r149-plan-metrics{display:block;width:100%;font-size:.66rem;line-height:1.25}
+}
+#host04 .ct1515-quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0}
+#host04 .ct1515-quick button{min-width:0;min-height:44px;padding:7px 4px;border-radius:12px;background:#12242c;border:1px solid #31515c;color:#eef6f4;font-weight:800;font-size:.74rem}
+#host04 .ct1515-stats{display:grid;gap:8px}
+#host04 .ct1515-stats table{width:100%;border-collapse:collapse;font-size:.78rem}
+#host04 .ct1515-stats th,#host04 .ct1515-stats td{padding:5px 4px;text-align:left;border-bottom:1px solid #29444f}
+#host04 .ct1515-stats td:last-child,#host04 .ct1515-stats th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+#host04 .ct1515-stat-tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+#host04 .ct1515-stat-tabs button{flex:0 0 auto;border-radius:999px;padding:6px 10px;background:#12242c;border:1px solid #31515c;color:#dcebe7;font-weight:800;font-size:.72rem}

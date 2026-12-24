@@ -204,8 +204,7 @@ function mini(){
   D.body.appendChild(b);}
  var l=D.getElementById('lanzador'),s=D.getElementById('seleccion'),w=D.getElementById('wrapped04');
  var h4=D.getElementById('host04');var inMatch=!!(h4&&h4.getAttribute('data-screen63')==='match');
- var inside=!inMatch&&((w&&!w.hidden)||(s&&!s.hidden&&l&&!l.hidden));
- b.style.display=inside?'block':'none';
+ b.style.display='none';
 }
 diag.mini=mini;
 function ready(){
