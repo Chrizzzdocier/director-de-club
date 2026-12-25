@@ -1,0 +1,78 @@
+/* Cancha de Tinta · R15.4.3 — Paquetes de nombres.
+ * Estética deportiva oscura. Táctil >= 44px. safe-area. 390x844 y 1366x768.
+ */
+.ctnp-wrap {
+  --ctnp-bg: #0a101f;
+  --ctnp-card: #10172b;
+  --ctnp-alt: #151f38;
+  --ctnp-border: rgba(255, 255, 255, 0.12);
+  --ctnp-ink: #f4f6fb;
+  --ctnp-muted: #a7b4cc;
+  --ctnp-gold: #ffda48;
+  --ctnp-mint: #1cffb0;
+  color: var(--ctnp-ink);
+  background: var(--ctnp-bg);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+  display: grid;
+  gap: 12px;
+  padding: max(12px, env(safe-area-inset-top, 0px)) max(12px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px));
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.ctnp-wrap *, .ctnp-wrap *::before, .ctnp-wrap *::after { box-sizing: border-box; }
+.ctnp-head h2 { margin: 0 0 6px; font-size: 1.25rem; letter-spacing: 0.02em; }
+.ctnp-notice { margin: 0; color: var(--ctnp-muted); font-size: 0.86rem; line-height: 1.35; }
+.ctnp-list { display: grid; gap: 8px; }
+.ctnp-choice, .ctnp-actions button, .ctnp-file, .ctnp-editor-bar button, .ctnp-search, .ctnp-row input {
+  min-height: 44px;
+  border-radius: 12px;
+  border: 1px solid var(--ctnp-border);
+  background: var(--ctnp-card);
+  color: var(--ctnp-ink);
+  font: inherit;
+}
+.ctnp-choice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 14px;
+  text-align: left;
+  cursor: pointer;
+}
+.ctnp-choice[aria-pressed="true"] { border-color: var(--ctnp-gold); box-shadow: inset 3px 0 0 var(--ctnp-gold); background: var(--ctnp-alt); }
+.ctnp-choice small { color: var(--ctnp-muted); }
+.ctnp-actions, .ctnp-editor-bar { display: flex; flex-wrap: wrap; gap: 8px; }
+.ctnp-actions button, .ctnp-file, .ctnp-editor-bar button {
+  min-width: 44px;
+  padding: 8px 16px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.ctnp-primary { background: var(--ctnp-gold) !important; color: #141414 !important; border-color: transparent !important; font-weight: 700; }
+.ctnp-status { min-height: 1.2em; margin: 0; color: var(--ctnp-mint); font-size: 0.9rem; }
+.ctnp-editor { display: grid; gap: 10px; }
+.ctnp-editor[hidden] { display: none; }
+.ctnp-search { flex: 1 1 180px; padding: 8px 12px; }
+.ctnp-rows { display: grid; gap: 8px; max-height: 52vh; overflow: auto; }
+.ctnp-row { display: grid; gap: 8px; padding: 10px; background: var(--ctnp-card); border: 1px solid var(--ctnp-border); border-radius: 12px; }
+.ctnp-club { grid-template-columns: 1fr; }
+.ctnp-row label { display: grid; gap: 4px; color: var(--ctnp-muted); font-size: 0.8rem; }
+.ctnp-row input { width: 100%; padding: 8px 10px; color: var(--ctnp-ink); }
+@media (min-width: 760px) {
+  .ctnp-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ctnp-club { grid-template-columns: 2fr 2fr 0.7fr; align-items: end; }
+}
+@media (min-width: 1200px) {
+  .ctnp-wrap { padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); }
+}
+
+.ctnp-confirm { display: grid; gap: 8px; padding: 12px; border: 1px solid var(--ctnp-border); border-radius: 12px; background: var(--ctnp-alt); }
+.ctnp-confirm p { margin: 0; color: var(--ctnp-muted); }
+.ctnp-confirm button { min-height: 44px; min-width: 44px; border-radius: 12px; border: 1px solid var(--ctnp-border); background: var(--ctnp-card); color: var(--ctnp-ink); font: inherit; padding: 8px 16px; }
+.ctnp-file { min-height: 44px; }
