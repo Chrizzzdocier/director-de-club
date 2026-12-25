@@ -1,0 +1,37 @@
+
+body #host04 .dug146{grid-column:1/-1;min-width:0;color:white;background:linear-gradient(105deg,#112445,#0c1023 60%,#301a49);border-radius:16px;overflow:hidden;border:1px solid #ffffff23}
+.tabs146,.signals146{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:9px}
+.tabs146>div{margin-left:auto;display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+body #host04 .dug146 button{width:auto;min-height:44px;font-weight:800;padding:8px 12px;font-size:14px;background:#ffffff0d;color:#88dcff;border-radius:10px;border:1px solid #ffffff1a;margin:2px;white-space:normal}
+body #host04 .dug146 button:nth-child(2){color:#53ffc3}
+body #host04 .dug146 button:nth-child(3){color:#ffda60}
+body #host04 .dug146 button:nth-child(4){color:#ff9ecc}
+body #host04 .dug146 button:is(:hover,[aria-pressed=true]){background:#7cf2ff;color:#07101e}
+body #host04 .tabs146>div button[aria-pressed=true]{background:#ffdc61}
+.inside146{padding:15px 20px;background:#06091988;line-height:1.5}
+.inside146 h3{color:#80ebff}.inside146 progress{accent-color:#3aefaa;max-width:100%}
+.roster146,.r14-flash-options{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))}
+.roster146{margin-block:12px}.player146{padding:10px 14px;border-left:3px solid #49e6ff;background:#fff1}
+.player146>*{display:block}.player146 em{color:#ffbf71}
+body #host04[data-screen63=after] .r14-flash{background:radial-gradient(ellipse at right top,#8c246077,transparent 60%),linear-gradient(118deg,#281554,#101429);border:none;border-top:3px solid #fa5486;border-radius:18px;padding:clamp(16px,2vw,32px);color:white}
+.mic146{width:58px;float:left;margin-right:17px;filter:drop-shadow(0 0 14px #ff206856)}
+body #host04[data-screen63=after] .r14-flash-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:12px;margin-top:16px;clear:both}
+body #host04[data-screen63=after] .r14-flash-options button{background:linear-gradient(130deg,#293b79,#121732);border:1px solid #758eff70;border-radius:16px;padding:18px;color:white;text-align:left;white-space:normal}
+body #host04[data-screen63=after] .r14-flash-options button:hover{border-color:#ffd45e;transform:translateY(-2px)}
+.r14-flash-options b{color:#65dcff}.r14-flash-options button:nth-child(2) b{color:#5cffb3}.r14-flash-options button:last-child b{color:#ffac77}
+.r14-flash-options span,.signals146 b,.r14-flash blockquote{display:block;font-size:17px;line-height:1.4;margin:8px 0;font-weight:550}
+.signals146 b{padding:8px 13px;border-radius:20px;background:#05061677}.signals146 .positive{color:#51ffb4}.signals146 .negative{color:#ff839c}.signals146 .even{color:#ffda73}
+body #host04[data-screen63=after] .result27-impact{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr));gap:9px;background:none;border:none}
+body #host04[data-screen63=after] .result27-impact span,body #host04[data-screen63=after] .r14-stat-card dl div{border:none;background:linear-gradient(110deg,#273571,#171936);padding:16px;border-radius:13px;font-size:clamp(16px,1.25vw,22px);font-weight:750;color:#fff}
+body #host04[data-screen63=after] .result27-impact span:nth-child(2){background:linear-gradient(120deg,#59267a,#211639)}
+body #host04[data-screen63=after] .result27-impact span:last-child{background:linear-gradient(120deg,#026052,#083430)}
+body #host04[data-screen63=after] .r14-stat-card dl div{flex-wrap:wrap;display:flex;justify-content:space-between;gap:6px;margin-bottom:8px;background:#111328}
+body #host04[data-screen63=after] .r14-stat-card dl dd{font-size:clamp(19px,1.55vw,30px);margin:0;color:#54ffbe}
+body #host04[data-screen63=after] .r14-stat-card dl div:nth-child(2) dd,body #host04[data-screen63=after] .r14-stat-card [data-net146=loss] div:nth-last-child(2) dd{color:#ff718c}
+body #host04[data-screen63=after] .r14-stat-card dl div:last-child dd{color:#ffd550}
+body #host04[data-screen63=after] .result27-more h3{font-size:23px;color:#7adaff}
+body #host04[data-screen63=after] .result27-grades small{font-size:15px}
+@media(max-width:620px){.tabs146>div{margin:auto}.tabs146>button{flex:1 1 42%}body #host04 .tabs146>div button{padding:6px}.inside146{padding:12px}}
+body #host04.est-live .ct-fan-surge{filter:none!important;mix-blend-mode:normal!important}
+body #host04.est-live[data-r7-crossed]>.cmp42-pitch{animation:none!important}
+body #host04.est-live .est-goal-burst{will-change:transform,opacity}
