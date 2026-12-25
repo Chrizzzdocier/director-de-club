@@ -1,0 +1,75 @@
+/* Bajo los reflectores, R5: editorial club surfaces; no engine or finance changes. */
+#host04 .ct5-management{
+ --gm-bg:#101923;--gm-tile:#192d32;--gm-ink:#f5eddd;--gm-muted:#c0d4ce;--gm-line:#4b6963;--gm-lime:#cef371;--gm-away:#8fbdf8;
+ color:var(--gm-ink);min-width:0;
+}
+#host04 .ct5-management .intervalo-office-head{display:none}
+#host04 .ct5-management-lead{
+ grid-column:1/-1;position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(3rem,.35fr) minmax(0,2.3fr);
+ align-items:center;min-height:clamp(110px,19vw,205px);gap:clamp(.45rem,2.8vw,2.6rem);padding:clamp(.65rem,3vw,2.3rem);
+ margin:.45rem 0 .75rem;border-radius:3px 18px 3px 18px;border:1px solid var(--gm-line);overflow:hidden;
+ background:linear-gradient(104deg,#1a3338,#122d30 50%,#254940);color:var(--gm-ink);
+}
+#host04 .ct5-management-lead::after{
+ content:"";position:absolute;z-index:-1;inset:-30% -6% -50% 46%;opacity:.38;
+ background:repeating-linear-gradient(115deg,#c1e49b24 0 2%,transparent 2% 14%);transform:skewX(-11deg)
+}
+#host04 .ct5-management-index{
+ font:900 clamp(2.15rem,8vw,6.5rem)/.9 'Arial Black',Impact,system-ui,sans-serif;
+ font-variant-numeric:tabular-nums;letter-spacing:-.1em;color:var(--gm-lime);align-self:center;
+}
+#host04 .ct5-management-copy h2{
+ overflow-wrap:anywhere;text-wrap:balance;font:900 clamp(1.5rem,4.3vw,4.4rem)/.93 'Arial Black',Impact,system-ui,sans-serif;
+ text-transform:uppercase;letter-spacing:-.055em;margin:.26rem 0;color:var(--gm-ink);
+}
+#host04 .ct5-management-eyebrow{font-size:.7rem;font-weight:900;text-transform:uppercase;letter-spacing:.14em;color:var(--gm-lime);margin:0}
+#host04 .ct5-management-deck{font-size:clamp(.74rem,1.3vw,.98rem);color:var(--gm-muted);margin:.45rem 0 0;line-height:1.3}
+#host04 .ct5-management-shortcuts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.34rem;margin:0 0 .65rem;padding:0}
+#host04 .ct5-management-shortcuts button{
+ flex:1 1 7.75rem;min-width:44px;min-height:44px;margin:0!important;border-radius:3px 8px 3px 8px!important;
+ background:#223e39!important;color:var(--gm-lime)!important;border:1px solid var(--gm-line)!important;font-weight:800
+}
+#host04 .ct5-management-target{scroll-margin-top:.6rem}
+#host04 .ct5-management :is(summary,button,input:not([type=hidden]),select){min-block-size:44px}
+#host04 .ct5-management :is(button,summary):focus-visible{outline:2px solid var(--gm-lime);outline-offset:2px}
+#host04 .ct5-management :is(.art45-window,.finance78-main,.finance78-sponsors,.comp62-board,.club79,.inbox62,.after68-social,.art45-scout,.art45-deals){
+ background:linear-gradient(115deg,#192c33,#15252d)!important;border:1px solid var(--gm-line);border-top:3px solid #62917d;
+ border-radius:2px 12px 2px 12px;color:var(--gm-ink);min-width:0;
+}
+#host04 .ct5-management :is(.art45-offer,.finance78-offer,.club79 article){
+ background:#20353c!important;border:1px solid #52716d;border-left:3px solid #90b982;
+ border-radius:2px 10px 2px 10px;min-width:0
+}
+#host04 .ct5-management :is(.art45-offer-head,.finance78-offer-head){min-width:0;flex-wrap:wrap;gap:.45rem}
+#host04 .ct5-management :is(.art45-offer-head,.finance78-offer-head) :is(h4,h5){overflow-wrap:anywhere}
+#host04 .ct5-management :is(.art45-offer-head,.finance78-offer-head) > div:last-child b{color:var(--gm-lime);font-variant-numeric:tabular-nums}
+#host04 .ct5-management :is(.finance78-offer[data-active=true],.art45-offer[data-actionable=true]){border-left-color:var(--gm-lime)}
+#host04 .ct5-management .club79>details{margin:.45rem 0;border-color:var(--gm-line)}
+#host04 .ct5-management :is(.club79,.after68-social) >details>summary{
+ align-content:center;border-radius:3px 8px 3px 8px;padding-inline:.7rem;background:#21373b;color:var(--gm-ink)
+}
+#host04 .ct5-management .club79-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.6rem}
+#host04 .ct5-management .club79-grid article{display:flex;flex-direction:column;gap:.25rem;padding:.65rem}
+#host04 .ct5-management .club79-grid article h5{font-weight:900;line-height:1.15}
+#host04 .ct5-management :is([data-club79=build],[data-club79=hire],.finance78-primary){
+ border-radius:3px 8px 3px 8px;background:var(--gm-lime)!important;color:#143326!important;font-weight:850
+}
+#host04 .ct5-management [data-area45] h3{overflow-wrap:anywhere}
+#host04 .ct5-management form[data-sport-module]{
+ display:flex;flex-wrap:wrap;align-items:end;gap:.4rem .55rem;border:0;border-top:1px solid var(--gm-line);
+ padding:.65rem 0!important;min-width:0;margin:0
+}
+#host04 .ct5-management form[data-sport-module] :is(label,fieldset,input:not([type=hidden])){min-width:0;max-width:100%}
+#host04 .ct5-management form[data-sport-module] input:not([type=hidden]){background:#111f28;border:1px solid #6d8983;color:var(--gm-ink);border-radius:3px 7px 3px 7px}
+#host04 .ct5-management form[data-sport-module=training]{background:#25443844;border-left:3px solid var(--gm-lime);padding:.6rem!important}
+#host04 .ct5-management form[data-sport-module=training] [aria-pressed=true]{color:#101923;background:var(--gm-lime)}
+#host04 .ct5-management :is(.after68-social,.inbox62){padding:.8rem}
+#host04 .ct5-management .after68-social header>small{color:var(--gm-lime);font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+#host04 .ct5-management .after68-social details li{border-left:2px solid var(--gm-away);padding-inline:.7rem}
+#host04 .ct5-management :is(th,td) {font-variant-numeric:tabular-nums}
+@media(max-width:400px){
+ #host04 .ct5-management-lead{grid-template-columns:2.7rem minmax(0,1fr);gap:.55rem}
+ #host04 .ct5-management-shortcuts button{flex-basis:5.7rem;padding-inline:.25rem}
+ #host04 .ct5-management :is(.finance78,.club79,.art45-office,.art45-scout,.after68-social){min-width:0;max-width:100%}
+}
+#host04 .ct5-management :is(button,summary){min-inline-size:44px}
