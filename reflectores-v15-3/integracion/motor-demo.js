@@ -4525,7 +4525,7 @@ function planShape63(s,team,pt,attacking){
 }
 function renderPlans63(book,{locale='es',players=null,active=null}={}){
  const en=locale==='en',tr=(a,b)=>en?b:a;
- const e=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&','<':'<','>':'>','"':'"',"'":'&#39;'})[c]);
+ const e=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
  const roles={target9:['Referencia','Target forward'],false9:['Falso nueve','False nine'],runner9:['Ruptura','Runner'],wideWing:['Extremo abierto','Wide winger'],invertedWing:['Extremo invertido','Inverted winger'],playmaker:['Organizador','Playmaker'],ballWinner:['Recuperador','Ball winner'],attackingFullback:['Lateral ofensivo','Attacking full-back'],anticipatingCB:['Central anticipativo','Anticipating centre-back'],sweeperKeeper:['Portero adelantado','Sweeper keeper'],balanced:['Libre','Default']};
  const roleChoice=(k,label,opts,v)=>'<label>'+label+' <select name="'+e(k)+'">'+opts.map(([a,title])=>'<option value="'+e(a)+'"'+(a===v?' selected':'')+'>'+e(title)+'</option>').join('')+'</select></label>';
  const choice=(k,label,opts,v)=>'<fieldset data-field63="'+e(k)+'"><legend>'+label+'</legend><div>'+opts.map(([a,title])=>'<label><input type="radio" name="'+e(k)+'" value="'+e(a)+'"'+(a===v?' checked':'')+'><span>'+e(title)+'</span></label>').join('')+'</div></fieldset>';
@@ -6358,7 +6358,7 @@ function changeXI44(ids,selected,target,players,slots=roleOrder){
  if(next.some((id,k)=>(byId.get(id).role==='GK')!==(slots[k]==='GK')))return bad('keeper');
  return {ok:true,ids:next,reason:null};
 }
-const esc=(x)=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&','<':'<','>':'>','"':'"',"'":'&#39;'}[c]));
+const esc=(x)=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const score=n=>Number.isFinite(n)?esc(Math.round(n)):'—';
 const strings={
  es:{title:'Once y banquillo',pitch:'Once en el campo',bench:'Banquillo',reserve:'Reservas',none:'Nadie en este grupo.',hint:'Selecciona un futbolista y luego otro para intercambiar sus puestos. Puedes traer a un suplente al once. El perfil se abre por separado.',profile:'Ver perfil de',number:'Dorsal',ovr:'Global',condition:'Condición',missing:'Sin asignar',available:'No disponible',adapt:{native:'Natural',secondary:'Secundaria',adapted:'Adaptable',out:'Fuera de posición',invalid:'Incompatible'}},
@@ -7843,7 +7843,7 @@ function matchCard(s){
  const wearText=wear.name+' · '+wear.before+'% al cierre'+(wear.after===null?(s.league?' · Antes de la recuperación.':' · Fin del epílogo.'):' → '+wear.after+'% en la siguiente jornada.');
  return {leagueRound:s.league?.round??null,cardNames:Object.fromEntries(Object.entries(index).map(([id,p])=>[id,p.name])),stage:s.stage,title:duration,result:d===0?'Empate':d>0?'Victoria':'Derrota',score:{...s.score},names:[s.teams.home.name,s.teams.away.name],objective:o,objectiveText,moment,highlight,wear,wearText};
 }
-const escape=v=>String(v).replace(/[<>&"']/g,x=>({'<':'<','>':'>','&':'&','"':'"',"'":'''})[x]);
+const escape=v=>String(v).replace(/[<>&"']/g,x=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&apos;'})[x]);
 function wrap(line,columns=48){
  const rows=[];let row='';
  for(const word of String(line).split(/\s+/)){if(row.length&&row.length+word.length+1>columns){rows.push(row);row='';}row+=row?' '+word:word;}
@@ -8802,7 +8802,7 @@ const england52=Object.freeze(Object.fromEntries(Object.values(england05).map((r
  const recent=now ? .70*rank(rows.map(z=>z[0]/15),now[0]/15)+.30*rank(rows.map(z=>z[1]/15),now[1]/15) : null;
  return [r.id,Object.freeze({...r,name:natural52[i],q:recent===null?r.q:.65*r.q+.35*recent,referenceQuality05:r.q,recent:now?{date:'2026-12-15',season:'2026/27',played:15,points:now[0],gd:now[1]}:null})];
 })));
-const clean=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&','<':'<','>':'>','"':'"',"'":'&#39;'}[c]));
+const clean=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function badge(row,i){
  const ring=['M7 9h50v30L32 59 7 39Z','M32 5 56 15v22L45 50 32 59 19 50 8 37V15Z','M11 9h42l5 16-5 20-21 13-21-13-5-20Z','M7 12 32 6 57 12v28L32 55 7 40Z'][i%4];
  return '<svg viewBox="0 0 64 64" class="badge45 badge50" aria-hidden="true"><path d="'+ring+'" fill="'+row.home+'" stroke="#181627" stroke-width="5"/><path d="'+ring+'" fill="none" stroke="#f4dbaf" stroke-width="1.2"/><path d="'+(icons[row.motif]??icons.torre)+'" fill="none" stroke="#f9e8c0" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 50h8" stroke="#f9e8c0" stroke-opacity=".55" stroke-width="1.6"/></svg>';
@@ -12470,7 +12470,7 @@ async function simulateDays64(state,count,{prepare=()=>{},beforeDay=s=>s,commit=
 }
 
 function renderReport64(report,{locale='es',name=id=>id,label=id=>id,action=false,playerName=()=>null}={}){
- const tr=(a,b)=>locale==='en'?b:a, esc=x=>String(x??'').replace(/[<>&"']/g,c=>({'<':'<','>':'>','&':'&','"':'"',"'":'&#39;'}[c]));
+ const tr=(a,b)=>locale==='en'?b:a, esc=x=>String(x??'').replace(/[<>&"']/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[c]));
  const rows=(title,data,show)=>'<section><h4>'+title+'</h4>'+(data.length?'<ul>'+data.map(x=>'<li>'+show(x)+'</li>').join('')+'</ul>':'<p>—</p>')+'</section>';
  const stamp=x=>x.minute!==undefined?' '+x.minute+(x.added?'+'+x.added:'')+'′':'';
  const date=esc(report.date), focus=report.focus, own=report.cards.find(g=>g.id===focus?.id);
@@ -12500,7 +12500,7 @@ const looks64=[
  ['noche','Órbita Nocturna','Night Orbit'],
  ['papel','Grada Impresa','Printed Terrace']
 ];
-const safe=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&','<':'<','>':'>','"':'"',"'":'&#39;'})[c]);
+const safe=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const clamp64=(n,a,b)=>Math.max(a,Math.min(b,n));
 function atmosphere64({attendance=null,capacity=null,importance=null,rivalry=false,final=false}={}){
  const known=Number.isFinite(attendance)&&Number.isFinite(capacity)&&capacity>0;
@@ -12675,7 +12675,7 @@ const looks65=[
  ['b','Noche de píxeles','Pixel Night'],
  ['c','Señal de juego','Match Signal']
 ];
-const esc65=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&','<':'<','>':'>','"':'"',"'":'&#39;'})[c]);
+const esc65=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const color65=(x,d)=>/^#[0-9a-f]{3}([0-9a-f]{3})?$/i.test(x??'')?x:d;
 function fans65(look,filling){
  const crowd=[];
@@ -12793,7 +12793,7 @@ const editions65=Object.freeze({
  b:{es:'Liga de Píxeles',en:'Pixel League',mark:'02',motif:'arcade',motto:['Tu partida. Tu temporada.','Your game. Your season.']},
  c:{es:'Pulso Deportivo',en:'Match Pulse',mark:'03',motif:'signal',motto:['Toda la jornada en una señal','The entire matchday on one feed']}
 });
-const E=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&','<':'<','>':'>','"':'"',"'":'&#39;'}[c]));
+const E=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const glyphs={next:'M4 10h16v10H4zM8 10V4h8v6M9 20v-4h6v4',squad:'M8 4 3 7l2 5 3-1v9h8v-9l3 1 2-5-5-3c-1 3-7 3-8 0Z',competitions:'M7 3h10v6a5 5 0 0 1-10 0zM7 5H3v3a4 4 0 0 0 5 4m9-7h4v3a4 4 0 0 1-5 4m-4 2v5m-4 1h8',market:'M4 8h15l-4-4m4 4-4 4m5 4H5l4 4m-4-4 4-4',stats:'M4 20h16M6 16v-4m6 4V7m6 9V4',finance:'M4 7h16v11H4zM6 4h12m-8 8h4',inbox:'M4 6h16v13H4zm0 1 8 7 8-7',story:'M6 3h12v18H6zm3 5h6m-6 4h6',academy:'M12 20v-9m0 3C5 14 3 9 4 5c5 0 8 4 8 9Zm0-3c0-5 3-7 8-8 0 5-3 8-8 8Z'};
 function icon65(k){return glyphs[k]?'<svg class="ico65" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="'+glyphs[k]+'"/></svg>':'';}
 const skyline='<path d="M0 112h78V73h28v15h12V62h37v50h15V83h35V58h38v54h39V60h18v15h25v37h26V95h36v17h35V67h29v18h16V53h42v59h28V93h35v19h128v58H0Z" fill="#355a50"/><path d="M-5 158Q140 68 297 138T701 91v110H0Z" fill="#7d9670"/><path d="M-1 186 700 117v112H0" fill="#dba47b"/>';
@@ -12905,7 +12905,7 @@ const __mod_art45 = (()=>{
 'use strict';
 const {qualityPlayer34} = __mod_leagueQuality;
 const {playerOVR} = __mod_playerCare;
-const e=x=>String(x??'').replace(/&/g,'&').replace(/</g,'<').replace(/>/g,'>').replace(/"/g,'"');
+const e=x=>String(x??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const count=(x)=>[...String(x)].reduce((h,c)=>Math.imul(h^c.charCodeAt(0),16777619)>>>0,2166136261);
 const glyphs={
  football:'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 5 4 3-1.5 5h-5L8 10l4-3Zm0 0V2m4 8 5-2m-6.5 7 3 5m-8-5-3 5M8 10 3 8',
@@ -12957,7 +12957,7 @@ return {artGlyph45,artStadium45,artPortrait45,veteranDossier45,artReviewStrip45,
 })();
 const __mod_competitionArt53 = (()=>{
 'use strict';
-const escape53=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&','<':'<','>':'>','"':'"',"'":'&#39;'}[c]));
+const escape53=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function competitionTrophy53(profile){
  const special={'europe-b':'M5 5h28v8l-5 10-7 4v5h7v3H10v-3h7v-5l-7-4-5-10ZM8 17h22M12 16q7-10 14 0','europe-c':'M19 4l11 5 4 10-9 8-4 1v5h7v3H10v-3h7v-5l-4-1-9-8L8 9ZM8 17h22m-16 9 5-13 5 13','north-crossborder':'M4 4l14 4 16-4v9l-5 9-8 6v5h8v3H9v-3h8v-5l-8-6-5-9Zm3 12q4 4 9 0t11 0q4 4 9 0'};
  const lines=special[profile]??(profile==='eng'?'M7 6h22l4 7-5 9-7 4v5h8v3H8v-3h8v-5l-7-4-5-9Zm3 1L3 2v16l7 6M28 7l7-5v16l-7 6M12 12l7-4 7 4-7 9Z':'M10 7l9-4 9 4 4 11-5 8-5 2v4h7v3H9v-3h7v-4l-5-2-5-8Zm4 5 5 11 5-11m-17-2-4 5 2 7m25-12 4 5-2 7');
@@ -13167,7 +13167,7 @@ const mailType62={
  youthIntake:['club','Nueva generación','Youth intake'],familyVisit:['player','Visita familiar','Family visit'],expectationCreated:['player','Expectativa acordada','Expectation agreed'],expectationRisk:['player','Expectativa en riesgo','Expectation at risk'],expectationMet:['player','Expectativa cumplida','Expectation met'],expectationBreached:['player','Expectativa incumplida','Expectation missed'],expectationReleased:['player','Expectativa cerrada','Expectation closed'],expectationRenegotiated:['player','Expectativa revisada','Expectation revised'],objectiveReached:['club','Objetivo conseguido','Objective met'],retired:['player','Retirada','Retirement'],unhappy:['player','Inquietud por sus minutos','Concern about playing time']
 };
 const mailIcon62={club:'M3 5l9-3 9 3v7c0 5-4 8-9 10-5-2-9-5-9-10z',market:'M3 7h17m-4-4 4 4-4 4m4 6H3m4-4-4 4 4 4',contract:'M6 2h8l4 4v16H6zm3 8h6m-6 4h6m-6 4h4',health:'M9 3h6v6h6v6h-6v6H9v-6H3V9h6z',sport:'M8 3h8v7a4 4 0 0 1-8 0zm0 3H3c0 5 2 6 5 6m8-6h5c0 5-2 6-5 6m-4 2v6m-4 1h8',finance:'M4 20h16M7 17V9m5 8V5m5 12V3',player:'M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21v-2a8 8 0 0 1 16 0v2'};
-const escMail62=v=>String(v??'').replaceAll('&','&').replaceAll('<','<').replaceAll('>','>').replaceAll('"','"').replaceAll("'",'&#39;');
+const escMail62=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
 function inboxRows62(w,club,open){
  const visible=[...w.inbox,...(w.life41?.inbox??[])].filter(m=>m.clubId===club||m.clubId===null);
  const unique=[...new Map(visible.map(m=>[m.id,m])).values()].sort((a,b)=>b.day-a.day||b.id.localeCompare(a.id));
@@ -13258,7 +13258,7 @@ const __mod_competitionsUi62 = (()=>{
 const {pyramidRules50} = __mod_competition50;
 const {retainBerths54} = __mod_continental54;
 const {competitionTrophy53} = __mod_competitionArt53;
-const E=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&','<':'<','>':'>','"':'"',"'":'&#39;'}[c]));
+const E=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const leagueKeys=['league','apertura','clausura','second'];
 const euroKeys=['europe-a','europe-b','europe-c'];
 const displayKeys=[...leagueKeys,'national-cup','league-cup','super-cup',...euroKeys,'north-champions','north-crossborder'];
@@ -13955,7 +13955,7 @@ const {sha256Text41} = __mod_checkpoint41;
 const {medicalEvent68,medicalNames68} = __mod_medical68;
 const {buildPress68,matchPressInput68,normalizePressMemory68} = __mod_press68;
 const {clips71} = __mod_dynamic70;
-const esc68=s=>String(s??'').replace(/[<>&"']/g,c=>({'<':'<','>':'>','&':'&','"':'"',"'":'&#39;'}[c]));
+const esc68=s=>String(s??'').replace(/[<>&"']/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[c]));
 const iso68=/^\d{4}-\d{2}-\d{2}$/;
 const result68=(f,club)=>(f.home===club?1:-1)*(f.homeGoals-f.awayGoals);
 const goalEvents68=new Set(['goal','save','post','shotBlock','rebound']);
@@ -14124,7 +14124,7 @@ return {buildReport68,emptyArchive68,appendReport68,pack68,unpack68,pressForRepo
 })();
 const __mod_bench69 = (()=>{
 'use strict';
-const esc69=v=>String(v??'').replace(/[&<>"']/g,w=>({'&':'&','<':'<','>':'>','"':'"',"'":'&#39;'}[w]));
+const esc69=v=>String(v??'').replace(/[&<>"']/g,w=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[w]));
 function benchRows69({candidates,selected,locale,name,role,fit,hint,shirt,grade,ability}){
  const en=locale==='en',t=(es,enText)=>en?enText:es, n=v=>typeof v==='number'&&Number.isFinite(v)?v:'—';
  return '<div class="bench69-options" role="group" aria-label="'+t('Suplentes disponibles','Available substitutes')+'">'+candidates.map(p=>{
@@ -14428,7 +14428,7 @@ return {careerStories69,interviewContext69,evaluateInterview69,commitInterview69
 })();
 const __mod_finance78ui = (()=>{
 'use strict';
-const escape78=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&','<':'<','>':'>','"':'"',"'":'&#39;'})[c]);
+const escape78=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 function moneyText78(cents,currency='MXN',locale='es',digits=0){
  if(!Number.isFinite(cents))return '—';
  return new Intl.NumberFormat(locale==='en'?'en-GB':'es-MX',{style:'currency',currency,maximumFractionDigits:digits,minimumFractionDigits:digits}).format(cents/100);
@@ -14474,7 +14474,7 @@ return {moneyText78,renderFinance78};
 })();
 const __mod_club79ui = (()=>{
 'use strict';
-const escape79=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&','<':'<','>':'>','"':'"',"'":'&#39;'})[c]);
+const escape79=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 function renderClub79(v,{locale='es',cash,date,name,ownedId}){
  const en=locale==='en',i=en?1:0,e=escape79,tr=(a,b)=>en?b:a;
  const button=(op,id,n,label)=>'<button type="button" data-club79="'+e(op)+'" data-key79="'+e(id)+'" data-number79="'+n+'">'+e(label)+'</button>';
@@ -14498,7 +14498,7 @@ return {renderClub79};
 const __mod_presentation27 = (()=>{
 'use strict';
 const {renderPressBlock68} = __mod_report68;
-const esc=s=>String(s??'').replaceAll('&','&').replaceAll('<','<').replaceAll('>','>').replaceAll('"','"').replaceAll("'","&#39;");
+const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;");
 const tr=(loc,es,en)=>loc==='en'?en:es;
 const sides=['home','away'];
 const flankEnds=new Set(['carry','dribble','pass','long','cross','through','wall','cutback','shot','header']);
@@ -14715,7 +14715,7 @@ const iconPaths27={
  staff:'M6 9a3 3 0 1 0 6 0 3 3 0 1 0-6 0zm7 9H3v-1c0-3 3-4 6-4s6 1 6 4v1m1-12a3 3 0 1 1 0 6m2 2c2 0 3 2 3 4h-3',
  shop:'M4 9h16v11H4zm-1 0 3-6h12l3 6m-11 5h4',board:'M5 3h14v18H5zm3 5h8m-8 4h8m-8 4h5',delegate:'M5 7h14m-9-3v6m-5 7h14m-4-3v6'
 };
-function e27(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&','<':'<','>':'>','"':'"',"'":'&#39;'})[c]);}
+function e27(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);}
 function shellSection27(id,locale){
  const x=group27[id]??group27.next,i=locale==='en'?1:0;
  return {title:x[i],subtitle:x[i+2]};
@@ -14948,7 +14948,7 @@ function mountLive42(host,locale,{unified=false,laboratory=false,loadOnly=false,
   'promotion-semi':['Semifinal de ascenso','Promotion semi-final'],'promotion-final':['Final de ascenso','Promotion final'],
   'cup-preliminary':['Preliminar','Preliminary round'],'cup-knockout':['Eliminatoria','Knockout round'],'cup-final':['Final de copa','Cup final'],'league-cup':['Copa de Liga','League Cup'],'super-cup':['Supercopa','Super Cup'],'league-preliminary':['Preliminar','Preliminary round'],'league-knockout':['Eliminatoria','Knockout round'],'league-semi':['Semifinal','Semi-final'],'league-final':['Final de Copa de Liga','League Cup final'],'super-final':['Final de Supercopa','Super Cup final'],'europe-a':['Copa de las Coronas','Cup of Crowns'],'europe-b':['Copa de los Puentes','Cup of Bridges'],'europe-c':['Copa de las Provincias','Cup of Provinces'],'north-crossborder':['Copa de las Dos Orillas','Two Shores Cup'],'continental-third':['Tercer lugar','Third place'],'north-champions':['Copa del Horizonte','Horizon Cup'],'continental-qualifier':['Clasificación','Qualifying round'],'continental-first-round':['Primera ronda','First round'],'continental-playoff':['Repesca','Knockout play-offs'],'continental-round16':['Octavos','Round of 16'],'continental-quarter':['Cuartos','Quarter-finals'],'continental-semi':['Semifinal','Semi-finals'],'continental-final':['Gran final','Final'],regular:['Fase de liga','League phase']
  }[k]?.[idx]??k);
- const esc=v=>String(v??'').replace(/&/g,'&').replace(/</g,'<').replace(/>/g,'>').replace(/"/g,'"');
+ const esc=v=>String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
  const tr=(es,en)=>idx?en:es;
  let squadSelected44=null,squadProfile44=null,benchOut44=null,benchIn44=null,guideMute44=false,saveCount44=0,saveDone44=0,saveError44=false;
  let stored43=null,fromBackup44=false,writeQueue=Promise.resolve(),pendingWrite44=null,saving44=false,bankSection=unified?'next':'finance',wizard44=0,preparing44=false,deskOnly44=false,difficulty44='normal',identity44='dynamic',reference='none',playerFocus=null,intervention='auto',pace44=1,lastGate43=0,hints=true,disposed=false;
