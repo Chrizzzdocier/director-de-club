@@ -1,0 +1,117 @@
+.ct14-team{display:grid;gap:16px;max-width:1040px;margin:0 auto;padding:clamp(12px,2.5vw,26px);color:#e9ebee;background:#18202a;border:1px solid #334454;border-radius:18px}
+.ct14-team>header{display:grid;gap:5px;border-inline-start:4px solid #ddb982;padding:10px 15px;background:linear-gradient(100deg,#343044,#1a2531 64%)}
+.ct14-team>header>span{color:#f4c88a;font-weight:800;font-size:.76rem;letter-spacing:.1em;text-transform:uppercase}
+.ct14-team :is(h2,h3,p){margin:0;color:inherit}
+.ct14-team>header h2{font-size:clamp(1.5rem,4.5vw,2.65rem);line-height:1.06}
+.ct14-team p{max-width:66ch;color:#c7d3df}
+.ct14-team-tabs,.ct14-team-options,.ct14-team footer{display:flex;flex-wrap:wrap;gap:7px}
+.ct14-team-tabs>button,.ct14-team button{min-height:44px;max-width:100%;white-space:normal;border-radius:9px;border:1px solid #4f687e;background:#293747;color:#f4f5f5;padding:8px 11px;text-align:left;cursor:pointer}
+.ct14-team-tabs>button{display:grid;gap:3px;flex:1 1 130px}
+.ct14-team-tabs button span,.ct14-team-options button span{color:#c7d3df;font-size:.83rem}
+.ct14-team button[aria-pressed="true"]{background:#4e3b54;border-color:#edc487;color:#fff}
+.ct14-team button:focus-visible,.ct14-team summary:focus-visible,.ct14-team input:focus-visible,.ct14-team select:focus-visible,.ct14-team input:focus-visible+span{outline:2px solid #fed293;outline-offset:2px}
+.ct14-team form{display:grid;gap:13px;max-width:none}
+.ct14-team form>label{display:grid;gap:6px;max-width:24rem}
+.ct14-team input[type="text"],.ct14-team select{padding:8px;border:1px solid #4f687e;background:#151c28;color:#f8f8f8;border-radius:7px;min-height:44px;max-width:100%;width:auto}
+.ct14-team fieldset{padding:8px 9px 10px;min-inline-size:0;border:1px solid #41515d;border-radius:8px}
+.ct14-team legend{color:#e4c497;font-weight:700;font-size:.9rem}
+.ct14-team fieldset label{display:flex;align-items:stretch;position:relative;cursor:pointer}
+.ct14-team input[type="radio"]{position:absolute;width:1px;height:1px;opacity:0;inset:0 auto auto 0}
+.ct14-team fieldset label span{display:flex;align-items:center;padding:6px 9px;min-height:44px;border:1px solid #455264;background:#243444;color:#edf4f8;border-radius:6px}
+.ct14-team fieldset input:checked+span{border-color:#edc487;background:#514059;color:#fff}
+.ct14-team .ct14-team-primary{background:#f0c587;border-color:#f0c587;color:#191f2a;font-weight:800}
+.ct14-team details{border:1px solid #425569;border-radius:8px;background:#1a2836;padding:0 10px}
+.ct14-team summary{cursor:pointer;min-height:44px;display:list-item;line-height:1.2;padding:12px 4px;color:#f0f1f6}
+.ct14-team .ct14-team-player summary{display:flex;gap:8px;align-items:center}
+.ct14-team-player svg{width:27px;height:28px;color:#e8bb80;flex:none}
+.ct14-team summary small{display:block;color:#becbd7}
+.ct14-team-player p{margin:8px 0}
+.ct14-team-roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:8px;padding:4px 4px 12px}
+.ct14-team-roles label{display:grid;gap:3px}
+.ct14-team-work button{display:grid;gap:6px;flex:1 1 175px}
+.ct14-team-status:empty{display:none}
+.ct14-team .ct14-team-status:not(:empty){padding:8px;border-left:3px solid #f2ce92;color:#f8dfbc}
+@media(max-width:415px){.ct14-team{border-radius:10px;gap:12px;padding:10px}.ct14-team>header{padding:6px 9px}.ct14-team fieldset{padding-inline:5px}}
+.ct14-team-plan-actions{padding:4px 0 1px}
+@media(max-width:650px){
+ .ct14-team{padding-bottom:80px}
+ .ct14-team :is(button,summary,label,select,input){scroll-margin-bottom:75px}
+}
+.ct14-team-youthlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:8px}
+.ct14-team-youth{display:grid;gap:7px;border:1px solid #425569;border-radius:8px;padding:10px;background:#202b3a}
+.ct14-team-youth small{color:#c6d1e0}
+.ct14-team-player:has([data-ct-promote]){padding-bottom:10px}
+.ct14-team-opponent{display:grid;gap:3px;padding:10px 14px;background:#243148;border:1px solid #536884;border-radius:8px}
+.ct14-team-opponent small{color:#d3ddec}
+
+/* R14.1: an editable touchline board, not the old form. */
+.ct14-team:has(.ct14-tactic-layout){--tactic-tile:#222c3b;--tactic-active:#e7b77c;--tactic-ink:#eef4f7;max-width:1120px}
+.ct14-tactic-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(230px,1fr);gap:16px;align-items:start}
+.ct14-tactic-main,.ct14-board-roster{display:grid;gap:12px;min-width:0}
+.ct14-team .ct14-plan-file{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:5px 10px;background:var(--tactic-tile);flex:1 1 130px}
+.ct14-team .ct14-plan-id{grid-column:1;grid-row:1;font-size:.72rem;color:#cfbdac}
+.ct14-plan-file .ct14-plan-mini{width:62px;grid-column:2;grid-row:1 / span 3}
+.ct14-plan-file b{grid-column:1;grid-row:2;overflow-wrap:anywhere}
+.ct14-plan-file small{grid-column:1;grid-row:3;color:#cfdbeb}
+.ct14-team [data-plan-field][aria-pressed=true],.ct14-team .ct14-plan-file[aria-pressed=true]{outline:2px solid var(--tactic-active);outline-offset:-2px;background:#3c3343}
+.ct14-tactic-apply{display:grid;grid-template-columns:minmax(130px,1fr) auto;gap:8px;align-items:end;padding:10px;background:var(--tactic-tile);border-radius:10px}
+.ct14-tactic-apply label{display:grid;gap:5px}
+.ct14-tactic-apply input{width:100%;box-sizing:border-box}
+.ct14-tactic-apply > div{display:flex;align-items:stretch;flex-wrap:wrap;gap:5px}
+.ct14-tactic-apply > small{grid-column:1 / -1;color:#cce2dd}
+.ct14-formation-rail{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.ct14-team .ct14-formation{display:grid;justify-items:center;gap:5px;text-align:center;padding:5px;min-width:0}
+.ct14-formation b{font-size:.82rem;white-space:nowrap}
+.ct14-plan-pitch{display:block;width:100%;height:auto;background:linear-gradient(90deg,#39674b,#365e47);border-radius:7px;color:#ecf7ed}
+.ct14-plan-pitch > :is(path,circle,rect){fill:none;stroke:#f5f5dd90;stroke-width:1.8}
+.ct14-plan-pitch .ct14-lineup-marker circle{fill:#ecd099;stroke:#142c2a;stroke-width:1.4}
+.ct14-plan-pitch .ct14-lineup-marker[data-fit=out] circle{fill:#efbfa9;stroke:#6a2827}
+.ct14-plan-pitch .ct14-lineup-marker[data-fit=secondary] circle{fill:#abd5e8;stroke:#233950}
+.ct14-plan-pitch text{fill:#142029;font-weight:800;font-size:11px}
+.ct14-strategy-cards{display:grid;grid-template-columns:repeat(3,minmax(100px,1fr));gap:7px}
+.ct14-team .ct14-strategy-card{display:grid;align-content:start;gap:5px;min-width:0;overflow-wrap:anywhere;background:var(--tactic-tile);padding:7px 8px 9px}
+.ct14-strategy-card svg{max-width:70px;height:auto;fill:none;stroke:#76ba9a;stroke-width:1}
+.ct14-strategy-card svg .board-line{stroke:#76ba9a5d}
+.ct14-strategy-card svg .strategy-path{stroke:#f6cc8b;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.ct14-strategy-card small{color:#cfdbeb;line-height:1.3}
+.ct14-board-roster{background:#222c3b;border:1px solid #485972;border-radius:11px;padding:12px}
+.ct14-board-roster-top{display:flex;justify-content:space-between;align-items:center;color:#e8bd86;font-weight:800;letter-spacing:.07em}
+.ct14-board-roster ul{display:grid;gap:4px;list-style:none;padding:0;margin:0}
+.ct14-board-roster li{display:grid;grid-template-columns:2rem 1fr 2.5rem;gap:5px;align-items:center;padding:3px 5px;background:#182431;border-radius:5px}
+.ct14-board-roster li[data-fit=out]{box-shadow:inset 3px 0 #e6a291}
+.ct14-board-roster li[data-fit=secundaria]{box-shadow:inset 3px 0 #a9ccdc}
+.ct14-board-roster h4{margin:.1rem 0 .35rem}
+.ct14-tweak{display:grid;gap:5px;padding-block:4px}
+.ct14-tactic-options p{margin:8px 0}
+.ct14-tactic-familiar{border-left:3px solid #afcbb8;padding-left:9px}
+@media(max-width:760px){.ct14-tactic-layout{grid-template-columns:minmax(0,1fr)}.ct14-board-roster{grid-row:2}.ct14-tactic-apply{grid-template-columns:1fr}}
+@media(max-width:460px){.ct14-team .ct14-plan-file{grid-template-columns:1fr;flex-basis:65px;gap:3px}.ct14-plan-file .ct14-plan-mini{grid-column:1;grid-row:2;width:100%;max-width:65px}.ct14-plan-file b{grid-row:3}.ct14-plan-file small{grid-row:4}.ct14-formation-rail{grid-template-columns:repeat(4,minmax(0,1fr))}.ct14-strategy-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.ct14-formation b,.ct14-plan-file small{font-size:.76rem}}
+#host04.r14-career .ct14-team .ct14-plan-file svg{width:62px;height:auto}
+#host04.r14-career .ct14-team .ct14-formation svg{width:100%;height:auto}
+#host04.r14-career .ct14-team .ct14-strategy-card svg{width:56px;height:auto;max-width:100%}
+.ct14-team .ct14-board-roster{scroll-margin-top:12px}
+.ct14-team .ct14-plan-view-xi{display:none}
+@media(max-width:760px){.ct14-team .ct14-plan-view-xi{display:block;justify-self:start}}
+@media(max-width:360px){#host04.r14-career .ct14-team .ct14-plan-file svg{width:100%;max-width:62px}}
+/* The common dock/room button rule is intentionally generic. Cards lay out their
+   contents independently so mobile headings don't wrap one character per line. */
+#host04.r14-career .ct14-team .ct14-plan-file{
+ display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;justify-content:stretch;text-align:left;white-space:normal
+}
+#host04.r14-career .ct14-team .ct14-formation,
+#host04.r14-career .ct14-team .ct14-strategy-card{display:grid;justify-content:stretch;align-items:start;white-space:normal}
+#host04.r14-career .ct14-team .ct14-strategy-card{grid-template-columns:minmax(0,1fr);text-align:left}
+#host04.r14-career .ct14-team .ct14-formation{grid-template-columns:minmax(0,1fr);text-align:center}
+#host04.r14-career .ct14-team .ct14-plan-file b,
+#host04.r14-career .ct14-team .ct14-strategy-card strong{word-break:normal;overflow-wrap:break-word;line-height:1.18}
+#host04.r14-career .ct14-team .ct14-plan-view-xi{display:none}
+@media(max-width:760px){#host04.r14-career .ct14-team .ct14-plan-view-xi{display:block}}
+@media(max-width:460px){#host04.r14-career .ct14-team .ct14-plan-file{grid-template-columns:minmax(0,1fr)}}
+#host04.r14-career .ct14-team .ct14-team-primary{background:#edc58b;border-color:#edc58b;color:#1a222e}
+.ct14-lineup-bench li{grid-template-columns:2.4rem minmax(0,1fr) 2.5rem}
+.ct14-xi-legend{display:flex;flex-wrap:wrap;gap:6px 10px;color:#d3deeb;font-size:.73rem}
+.ct14-xi-legend span{display:inline-flex;align-items:center;gap:4px}
+.ct14-xi-legend span::before{content:"";width:8px;height:8px;border-radius:50%;background:#ecd099}
+.ct14-xi-legend span:nth-child(2)::before{background:#abd5e8}
+.ct14-xi-legend span:nth-child(3)::before{background:#efbfa9}
+@media(max-width:460px){#host04.r14-career .ct14-team .ct14-plan-file b{font-size:clamp(.72rem,3.05vw,.85rem)}}
