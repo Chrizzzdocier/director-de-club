@@ -1,0 +1,275 @@
+/* Cancha de Tinta · R15.4.2 — Capa visual deportiva
+ * Coherente con pulso.css / r141-oficina.css. Táctil (>=44px), safe-area iOS/Android, responsive 390px y 1366px.
+ */
+.ct1542-wrap {
+  --ct-bg: #0a101f;
+  --ct-card: #10172b;
+  --ct-card-alt: #151f38;
+  --ct-border: rgba(255, 255, 255, 0.12);
+  --ct-ink: #f4f6fb;
+  --ct-muted: #a7b4cc;
+  --ct-gold: #ffda48;
+  --ct-mint: #1cffb0;
+  --ct-green: #2fe08a;
+  --ct-amber: #ffbe4f;
+  --ct-red: #ff6273;
+  color: var(--ct-ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+  display: grid;
+  gap: 14px;
+  padding: 12px max(12px, env(safe-area-inset-right, 0px)) max(18px, env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px));
+}
+
+.ct1542-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+
+.ct1542-card {
+  background: linear-gradient(155deg, var(--ct-card-alt), var(--ct-card));
+  border: 1px solid var(--ct-border);
+  border-radius: 14px;
+  padding: 16px;
+  display: grid;
+  gap: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+}
+
+.ct1542-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ct1542-head h3 {
+  margin: 0;
+  font-size: 1.04rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  color: #fff;
+}
+
+.ct1542-sub {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--ct-muted);
+}
+
+.ct1542-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  border: 1px solid var(--ct-border);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--ct-ink);
+}
+
+.ct1542-badge[data-tone="verde"],
+.ct1542-badge[data-tone="furor"],
+.ct1542-badge[data-tone="aliada"],
+.ct1542-badge[data-tone="ok"] {
+  background: rgba(47, 224, 138, 0.16);
+  border-color: rgba(47, 224, 138, 0.45);
+  color: #79f7b8;
+}
+
+.ct1542-badge[data-tone="ambar"],
+.ct1542-badge[data-tone="dividida"],
+.ct1542-badge[data-tone="warn"] {
+  background: rgba(255, 190, 79, 0.16);
+  border-color: rgba(255, 190, 79, 0.5);
+  color: #ffd98a;
+}
+
+.ct1542-badge[data-tone="rojo"],
+.ct1542-badge[data-tone="rechazo"],
+.ct1542-badge[data-tone="tensa"],
+.ct1542-badge[data-tone="danger"] {
+  background: rgba(255, 98, 115, 0.18);
+  border-color: rgba(255, 98, 115, 0.55);
+  color: #ff9aa5;
+}
+
+.ct1542-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+  gap: 8px;
+}
+
+.ct1542-metric {
+  background: rgba(7, 11, 22, 0.58);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 10px;
+  display: grid;
+  gap: 3px;
+}
+
+.ct1542-metric span {
+  font-size: 0.74rem;
+  color: var(--ct-muted);
+}
+
+.ct1542-metric strong {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #fff;
+}
+
+.ct1542-bar {
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.ct1542-bar > i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--ct-mint), var(--ct-gold));
+}
+
+.ct1542-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ct1542-btn {
+  min-height: 44px;
+  padding: 9px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: #17233f;
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.88rem;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: filter 0.15s ease, transform 0.1s ease;
+}
+
+.ct1542-btn:hover { filter: brightness(1.14); }
+.ct1542-btn:active { transform: scale(0.98); }
+.ct1542-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.ct1542-btn[data-variant="primary"] {
+  background: linear-gradient(115deg, #1cffb0, #98ffd1);
+  color: #031922;
+  border-color: transparent;
+}
+
+.ct1542-btn[data-variant="gold"] {
+  background: #ffda48;
+  color: #151320;
+  border-color: transparent;
+}
+
+.ct1542-btn[data-variant="danger"] {
+  background: rgba(255, 98, 115, 0.2);
+  border-color: rgba(255, 98, 115, 0.55);
+  color: #ffb2bb;
+}
+
+/* Tabla En riesgo */
+.ct1542-risk-list {
+  display: grid;
+  gap: 8px;
+}
+
+.ct1542-risk-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(8, 13, 25, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.ct1542-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.ct1542-dot[data-level="verde"] { background: var(--ct-green); box-shadow: 0 0 8px rgba(47, 224, 138, 0.6); }
+.ct1542-dot[data-level="ambar"] { background: var(--ct-amber); box-shadow: 0 0 8px rgba(255, 190, 79, 0.6); }
+.ct1542-dot[data-level="rojo"]  { background: var(--ct-red);   box-shadow: 0 0 8px rgba(255, 98, 115, 0.7); }
+
+.ct1542-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 4px;
+}
+
+.ct1542-tag {
+  font-size: 0.72rem;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #dce5f7;
+}
+
+/* Diseñador de tercera equipación */
+.ct1542-kit-stage {
+  display: grid;
+  grid-template-columns: 148px 1fr;
+  gap: 14px;
+  align-items: center;
+}
+
+.ct1542-kit-svg {
+  width: 148px;
+  height: 164px;
+  background: radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.1), rgba(6, 10, 20, 0.8));
+  border: 1px solid var(--ct-border);
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  padding: 8px;
+}
+
+.ct1542-kit-svg svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.45));
+}
+
+.ct1542-alert-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(255, 190, 79, 0.14);
+  border: 1px solid rgba(255, 190, 79, 0.5);
+  color: #ffe3a8;
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+
+@media (max-width: 520px) {
+  .ct1542-grid {
+    grid-template-columns: 1fr;
+  }
+  .ct1542-kit-stage {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+  .ct1542-btn {
+    flex: 1 1 auto;
+  }
+}
