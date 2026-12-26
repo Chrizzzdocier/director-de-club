@@ -1,0 +1,1244 @@
+/* R15.4.5 · Estética sobria grafito + dorado metálico (referencia KAISER) + UI interactiva */
+:root {
+  --ct1545-bg: #0b0d12;
+  --ct1545-surface: #13161e;
+  --ct1545-surface-2: #191e29;
+  --ct1545-border: rgba(255, 255, 255, 0.09);
+  --ct1545-border-strong: rgba(255, 255, 255, 0.16);
+  --ct1545-gold-1: #b88a28;
+  --ct1545-gold-2: #d9b24c;
+  --ct1545-gold-3: #f3d77c;
+  --ct1545-gold-ink: #161208;
+  --ct1545-gold-soft: #f5dfa0;
+  --ct1545-gold-bg: #1c160a;
+  --ct1545-gold-border: rgba(217, 178, 76, 0.55);
+  --est-lime: #d9b24c;
+  --ct-lime: #d9b24c;
+  --a27-chart: #d9b24c;
+}
+
+/* 1. Adiós verde lima fluorescente: marca CT, badges y controles de partido en grafito + dorado metálico */
+#host04.est-live,
+body.ux64-body {
+  background: var(--ct1545-bg);
+}
+
+#host04.est-live .est-brand,
+.est-stamp .est-brand,
+.est-brand-badge,
+.est-live .est-mark,
+.est-live .est-logo {
+  background: linear-gradient(145deg, #1b1710, #11141c) !important;
+  color: var(--ct1545-gold-3) !important;
+  border: 1px solid var(--ct1545-gold-border) !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(243, 215, 124, 0.22) !important;
+}
+
+#host04.est-live .est-eyebrow,
+#host04.est-live .est-context small,
+#host04.est-live .est-stamp small {
+  color: var(--ct1545-gold-soft) !important;
+  letter-spacing: 0.08em;
+}
+
+/* Badge "JUGADA DESTACADA" / "En juego" sobrio como KAISER */
+#host04.est-live .match27-phase,
+#host04.est-live #mode70 {
+  background: rgba(11, 13, 18, 0.88) !important;
+  color: var(--ct1545-gold-soft) !important;
+  border: 1px solid rgba(217, 178, 76, 0.42) !important;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4) !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.05em;
+}
+
+/* Botón de audio ♪ */
+#host04.est-live [data-live42="sound27"] {
+  background: var(--ct1545-surface) !important;
+  color: #9ba6b8 !important;
+  border: 1px solid var(--ct1545-border-strong) !important;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+#host04.est-live [data-live42="sound27"][aria-pressed="true"] {
+  background: var(--ct1545-gold-bg) !important;
+  color: var(--ct1545-gold-3) !important;
+  border-color: var(--ct1545-gold-border) !important;
+}
+
+/* Controles inferiores del partido (Pausa, 1x/2x/4x, Rápido, Instrucciones, Alineación, Mentalidad) */
+#host04.est-live .match27-dock {
+  background: rgba(11, 13, 18, 0.96) !important;
+  border-top: 1px solid var(--ct1545-border) !important;
+}
+
+#host04.est-live .match27-dock button {
+  background: var(--ct1545-surface) !important;
+  color: #dce3ee !important;
+  border: 1px solid var(--ct1545-border) !important;
+  box-shadow: none !important;
+}
+
+#host04.est-live .match27-dock .deck44-transport,
+#host04.est-live .match27-dock [aria-pressed="true"] {
+  background: linear-gradient(180deg, var(--ct1545-gold-3), var(--ct1545-gold-2) 55%, var(--ct1545-gold-1)) !important;
+  color: var(--ct1545-gold-ink) !important;
+  border-color: var(--ct1545-gold-3) !important;
+  font-weight: 850 !important;
+  box-shadow: 0 2px 10px rgba(217, 178, 76, 0.28) !important;
+}
+
+#host04.est-live .match27-dock [data-live42="togglecoach68"],
+#host04.est-live .match27-dock [data-live42="tactics"],
+#host04.est-live .match27-dock [data-live42="lineup"],
+#host04.est-live .match27-dock [data-live42="bench"] {
+  background: #171c27 !important;
+  color: #edf2fa !important;
+  border: 1px solid rgba(255, 255, 255, 0.13) !important;
+}
+
+#host04.est-live .match27-dock [data-live42="lineup"],
+#host04.est-live .match27-dock [data-live42="bench"] {
+  border-color: rgba(217, 178, 76, 0.34) !important;
+  color: var(--ct1545-gold-soft) !important;
+}
+
+#host04.est-live .assistant27-card,
+#host04.est-live .est-asistente {
+  background: var(--ct1545-surface) !important;
+  border: 1px solid var(--ct1545-border) !important;
+  border-inline-start: 3px solid var(--ct1545-gold-2) !important;
+}
+#host04.est-live .assistant27-icon,
+#host04.est-live .assistant27-card small {
+  color: var(--ct1545-gold-soft) !important;
+}
+
+/* 2. Dorado metálico auténtico para GOLES (cero tono amarillo-verdoso/"orina") */
+#host04.est-live .match27-goal:not([hidden]),
+#host04.est-live[data-est-goal] .match27-goal:not([hidden]),
+#host04.est-live[data-est-goal="away"] .match27-goal:not([hidden]) {
+  background: linear-gradient(135deg, #1c160a 0%, #261e0e 52%, #17130b 100%) !important;
+  border: 1.5px solid var(--ct1545-gold-border) !important;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.72), 0 0 28px rgba(217, 178, 76, 0.24), inset 0 1px 0 rgba(243, 215, 124, 0.32) !important;
+  color: var(--ct1545-gold-soft) !important;
+}
+
+#host04.est-live .est-goal-burst span strong,
+#host04.est-live .match27-goal strong {
+  background: linear-gradient(180deg, #f3d77c 0%, #d9b24c 55%, #b88a28 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  filter: drop-shadow(0 2px 6px rgba(184, 138, 40, 0.35));
+}
+
+#host04.est-live .est-goal-burst span small,
+#host04.est-live .est-goal-burst span b {
+  color: var(--ct1545-gold-soft) !important;
+}
+
+#host04.est-live .est-goal-burst em {
+  color: #fff6dc !important;
+}
+
+/* Píldoras de gol en relato, ticker y actas */
+.ct-comm-item[data-kind="goal"],
+.ct-comm-pill-goal,
+.est-other-pill.is-goal,
+.r14-goal-badge,
+.result27-grade[data-rating27="high"] {
+  background: var(--ct1545-gold-bg) !important;
+  color: var(--ct1545-gold-soft) !important;
+  border: 1px solid var(--ct1545-gold-border) !important;
+}
+
+.result27 {
+  --r27-accent: #d9b24c;
+  --r27-bg: #0b0d12;
+  --r27-surface: #13161e;
+  --r27-line: rgba(255, 255, 255, 0.1);
+}
+
+#host04 #halftime27 .acciones1512 button.is-primary,
+#host04 #halftime27 .acciones1512 .h1512-go {
+  background: linear-gradient(180deg, #f3d77c, #d9b24c 58%, #b88a28) !important;
+  border-color: #f3d77c !important;
+  color: #161208 !important;
+}
+
+/* Fix solape de Banquillo en escritorio (1366x768) */
+@media (min-width: 960px) {
+  #host04.est-live .est-bench-details[open],
+  #host04.est-live details.est-bench[open] {
+    position: relative !important;
+    z-index: 4 !important;
+    max-height: 360px;
+    overflow-y: auto;
+  }
+}
+
+/* 3. Presentación compacta de Once Titulares pre-partido (estilo KAISER) */
+.ct1545-xi-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000 !important;
+  width: 100vw;
+  height: 100dvh;
+  min-height: 100vh;
+  opacity: 1 !important;
+  background-color: #070a0e !important;
+  background-image:
+    radial-gradient(ellipse 96% 36% at 50% 100%, rgba(28, 146, 82, 0.34) 0%, rgba(16, 84, 46, 0.14) 44%, transparent 76%),
+    radial-gradient(ellipse 74% 30% at 50% 0%, rgba(217, 178, 76, 0.08) 0%, transparent 62%),
+    linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px) !important;
+  background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px !important;
+  color: #f3f6fb;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: max(22px, env(safe-area-inset-top)) 16px max(22px, env(safe-area-inset-bottom));
+  box-sizing: border-box;
+  overflow: hidden;
+  cursor: pointer;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.ct1545-xi-stage {
+  width: 100%;
+  max-width: 420px;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  min-height: 0;
+}
+
+.ct1545-xi-head {
+  text-align: center;
+  width: 100%;
+}
+
+.ct1545-xi-comp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ct1545-gold-3);
+}
+
+.ct1545-xi-trophy {
+  color: var(--ct1545-gold-2);
+  flex-shrink: 0;
+}
+
+.ct1545-xi-round {
+  margin: 5px 0 0;
+  font-size: clamp(1.65rem, 6.2vw, 2.25rem);
+  line-height: 1.04;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.ct1545-xi-versus {
+  width: 100%;
+  max-width: 340px;
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr;
+  align-items: center;
+  gap: 14px;
+  margin: 2px 0 0;
+}
+
+.ct1545-xi-club {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+  min-width: 0;
+}
+
+.ct1545-xi-crest {
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+.ct1545-xi-crest-svg {
+  width: 60px;
+  height: 64px;
+  display: block;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.58));
+}
+
+.ct1545-xi-club-name {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 148px;
+}
+
+.ct1545-xi-divider {
+  width: 1px;
+  height: 76px;
+  background: linear-gradient(180deg, rgba(217, 178, 76, 0) 0%, #f3d77c 30%, #d9b24c 50%, #f3d77c 70%, rgba(217, 178, 76, 0) 100%);
+}
+
+.ct1545-xi-cols {
+  width: 100%;
+  max-width: 356px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  padding: 4px 2px 0;
+}
+
+.ct1545-xi-col {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ct1545-xi-col.is-home { text-align: right; }
+.ct1545-xi-col.is-away { text-align: left; }
+
+.ct1545-xi-col li {
+  font-size: clamp(0.76rem, 3.0vw, 0.86rem);
+  line-height: 1.3;
+  color: #dce4f2;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ct1545-xi-actions {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding-top: 10px;
+}
+
+.ct1545-xi-skip {
+  background: transparent;
+  border: 0;
+  color: rgba(226, 234, 246, 0.72);
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 10px 24px;
+  cursor: pointer;
+}
+
+/* 4. Presentación editorial de nueva temporada / nuevo club */
+.ct1545-welcome-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9985;
+  background: rgba(7, 9, 14, 0.88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+.ct1545-welcome-card {
+  width: 100%;
+  max-width: 440px;
+  background: linear-gradient(180deg, #131722 0%, #0d1018 100%);
+  border: 1px solid var(--ct1545-gold-border);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+  color: #eef3fb;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.ct1545-welcome-hero {
+  position: relative;
+  height: 158px;
+  background: #090c12;
+  overflow: hidden;
+}
+
+.ct1545-welcome-hero svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  opacity: 0.88;
+}
+
+.ct1545-welcome-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(9, 12, 18, 0.15) 0%, rgba(13, 16, 24, 0.96) 100%);
+}
+
+.ct1545-welcome-badge {
+  position: absolute;
+  bottom: 12px;
+  left: 16px;
+  right: 16px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ct1545-welcome-crest {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  font-size: 0.96rem;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  flex: none;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+}
+
+.ct1545-welcome-title small {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ct1545-gold-3);
+}
+
+.ct1545-welcome-title h2 {
+  margin: 2px 0 0;
+  font-size: 1.32rem;
+  font-weight: 900;
+  color: #ffffff;
+  line-height: 1.15;
+}
+
+.ct1545-welcome-body {
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ct1545-welcome-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.ct1545-welcome-stat {
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--ct1545-border);
+  border-radius: 11px;
+  padding: 10px 11px;
+}
+
+.ct1545-welcome-stat small {
+  display: block;
+  font-size: 0.7rem;
+  color: #9ba7ba;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.ct1545-welcome-stat strong {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.94rem;
+  color: #f4f7fc;
+  font-weight: 800;
+}
+
+.ct1545-welcome-obj {
+  background: var(--ct1545-gold-bg);
+  border: 1px solid var(--ct1545-gold-border);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+.ct1545-welcome-obj small {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ct1545-gold-3);
+}
+
+.ct1545-welcome-obj p {
+  margin: 4px 0 0;
+  font-size: 0.88rem;
+  color: var(--ct1545-gold-soft);
+  font-weight: 650;
+}
+
+.ct1545-welcome-btn {
+  width: 100%;
+  min-height: 46px;
+  border-radius: 12px;
+  border: 1px solid var(--ct1545-gold-3);
+  background: linear-gradient(180deg, var(--ct1545-gold-3), var(--ct1545-gold-2) 58%, var(--ct1545-gold-1));
+  color: var(--ct1545-gold-ink);
+  font-size: 0.96rem;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+/* 5. Alineación y Roles 100% interactivos (cero <select>) */
+.ct1545-role-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.ct1545-role-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: var(--ct1545-surface-2);
+  border: 1px solid var(--ct1545-border-strong);
+  font-size: 0.74rem;
+  color: #dce4f0;
+}
+
+.ct1545-role-pill b {
+  color: var(--ct1545-gold-3);
+  font-weight: 800;
+}
+
+.ct1545-player-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+  gap: 8px;
+}
+
+.ct1545-player-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 9px 10px;
+  border-radius: 11px;
+  background: var(--ct1545-surface);
+  border: 1px solid var(--ct1545-border);
+  color: #edf2fb;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background 0.14s ease, transform 0.1s ease;
+}
+
+.ct1545-player-card:hover,
+.ct1545-player-card:focus-visible,
+.ct1545-player-card.is-selected {
+  border-color: var(--ct1545-gold-border);
+  background: #1b1d26;
+}
+
+.ct1545-player-card .pc-top {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+
+.ct1545-player-card .pc-name {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ct1545-player-card .pc-ovr {
+  font-size: 0.74rem;
+  font-weight: 850;
+  color: var(--ct1545-gold-3);
+}
+
+.ct1545-player-card .pc-meta {
+  font-size: 0.72rem;
+  color: #9ba7ba;
+}
+
+.ct1545-player-card .pc-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 2px;
+}
+
+.ct1545-player-card .pc-tag {
+  font-size: 0.66rem;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: var(--ct1545-gold-bg);
+  border: 1px solid var(--ct1545-gold-border);
+  color: var(--ct1545-gold-soft);
+}
+
+/* Hoja táctil de jugador (anclada / bottom sheet oscura) */
+.ct1545-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9980;
+  background: rgba(6, 8, 13, 0.76);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 12px;
+  box-sizing: border-box;
+}
+
+@media (min-width: 640px) {
+  .ct1545-sheet-backdrop { align-items: center; }
+}
+
+.ct1545-sheet {
+  width: 100%;
+  max-width: 440px;
+  background: #13161e;
+  border: 1px solid var(--ct1545-gold-border);
+  border-radius: 16px;
+  padding: 14px 15px 16px;
+  color: #eef3fb;
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.72);
+  max-height: 82vh;
+  overflow-y: auto;
+}
+
+.ct1545-sheet-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--ct1545-border);
+}
+
+.ct1545-sheet-head h3 {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 850;
+  color: #ffffff;
+}
+
+.ct1545-sheet-head small {
+  display: block;
+  font-size: 0.76rem;
+  color: #9ba7ba;
+  margin-top: 2px;
+}
+
+.ct1545-sheet-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid var(--ct1545-border-strong);
+  background: var(--ct1545-surface-2);
+  color: #e6edf7;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.ct1545-sheet-sec {
+  margin-top: 12px;
+}
+
+.ct1545-sheet-sec h4 {
+  margin: 0 0 7px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--ct1545-gold-soft);
+}
+
+.ct1545-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.ct1545-chip {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  padding: 8px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--ct1545-border-strong);
+  background: var(--ct1545-surface-2);
+  color: #e5ebf6;
+  font-size: 0.8rem;
+  font-weight: 750;
+  cursor: pointer;
+  min-height: 38px;
+}
+
+.ct1545-chip small {
+  font-size: 0.68rem;
+  color: #9ba7ba;
+  font-weight: 600;
+}
+
+.ct1545-chip.is-active {
+  background: var(--ct1545-gold-bg);
+  border-color: var(--ct1545-gold-2);
+  color: var(--ct1545-gold-3);
+}
+
+.ct1545-chip.is-active small {
+  color: var(--ct1545-gold-soft);
+}
+
+/* 6. Selector limpio de Base de datos en Nueva Carrera */
+.ct1545-db-box {
+  margin: 10px 0 12px;
+  padding: 11px 12px;
+  border-radius: 13px;
+  background: #12161f;
+  border: 1px solid var(--ct1545-border-strong);
+  color: #eef3fb;
+}
+
+.ct1545-db-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.ct1545-db-head strong {
+  font-size: 0.82rem;
+  font-weight: 850;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ct1545-gold-soft);
+}
+
+.ct1545-db-import {
+  padding: 6px 11px;
+  border-radius: 9px;
+  border: 1px solid var(--ct1545-gold-border);
+  background: var(--ct1545-gold-bg);
+  color: var(--ct1545-gold-3);
+  font-size: 0.76rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.ct1545-db-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.ct1545-db-pill {
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--ct1545-border-strong);
+  background: #191e2a;
+  color: #dce4f0;
+  font-size: 0.8rem;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.ct1545-db-pill.is-active {
+  background: linear-gradient(180deg, var(--ct1545-gold-3), var(--ct1545-gold-2));
+  color: var(--ct1545-gold-ink);
+  border-color: var(--ct1545-gold-3);
+  font-weight: 850;
+}
+
+.ct1545-db-note {
+  margin: 7px 0 0;
+  font-size: 0.72rem;
+  color: #9ba7ba;
+}
+
+/* Inline chip picker para r14-equipo (reemplaza <select data-plan-role>) */
+.ct1545-plan-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--ct1545-surface);
+  border: 1px solid var(--ct1545-border);
+  color: #eef3fb;
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+}
+.ct1545-plan-row:hover {
+  border-color: var(--ct1545-gold-border);
+}
+.ct1545-plan-row .pr-role {
+  font-size: 0.75rem;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--ct1545-gold-bg);
+  border: 1px solid var(--ct1545-gold-border);
+  color: var(--ct1545-gold-soft);
+}
+
+/* Botones activos de portada y selector de club sin verde lima fluorescente */
+#lanzador button[aria-pressed="true"],
+#lanzador .primary04,
+.ct-picker button[aria-pressed="true"],
+.ct1512-continue .primary04 {
+  background: linear-gradient(180deg, var(--ct1545-gold-3), var(--ct1545-gold-2) 58%, var(--ct1545-gold-1)) !important;
+  color: var(--ct1545-gold-ink) !important;
+  border-color: var(--ct1545-gold-3) !important;
+  font-weight: 850 !important;
+}
+
+
+/* ==================== R15.4.6 · Correcciones visuales, alineación en cancha, gol KAISER, relato y nitidez ==================== */
+
+/* 1. Cero jugadores fantasma y campo siempre nítido (Issue #8) */
+#host04.est-live .ct-canvas-r6,
+#host04.est-live[data-flow70="true"] .ct-canvas-r6,
+#host04.est-live[data-flow70="false"] .ct-canvas-r6 {
+  opacity: 1 !important;
+  filter: none !important;
+}
+#host04.est-live #cmp42-pitch,
+#host04.est-live[data-flow70="true"] #cmp42-pitch {
+  opacity: 1 !important;
+  filter: none !important;
+}
+#host04.est-live #ct152-bench-dock,
+#host04.est-live .ct152-bench-dock {
+  display: none !important;
+}
+
+/* 2. Cero verde lima en pestañas de partido o alineación */
+#host04 .choices145 button[aria-pressed="true"],
+#host04.est-live .est-tabs button[aria-pressed="true"] {
+  background: linear-gradient(180deg, #f3d77c 0%, #d9b24c 58%, #b88a28 100%) !important;
+  color: #161208 !important;
+  border-color: #f3d77c !important;
+  border-bottom-color: #f3d77c !important;
+}
+#host04.est-live .est-tabs button[aria-pressed="true"]::after {
+  background: #d9b24c !important;
+}
+
+/* 4. Relato / comentarios más visibles y legibles (Issue #6) */
+#host04.est-live #ct153-live-feed.ct1544-ticker-wrap {
+  margin: 8px 0 !important;
+}
+#host04.est-live #ct153-live-feed .ct1544-ticker {
+  min-height: 62px !important;
+  padding: 10px 12px 10px 14px !important;
+  background: #121620 !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 12px !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+#host04.est-live #ct153-live-feed .ct1544-ticker-min {
+  font-size: 0.84rem !important;
+  font-weight: 900 !important;
+  padding: 4px 8px !important;
+  border-radius: 7px !important;
+  background: #1c2436 !important;
+  color: #f3d77c !important;
+  border: 1px solid rgba(217, 178, 76, 0.35) !important;
+  flex-shrink: 0 !important;
+}
+#host04.est-live #ct153-live-feed .ct1544-ticker-text {
+  font-size: 0.96rem !important;
+  line-height: 1.38 !important;
+  font-weight: 650 !important;
+  color: #f6f9ff !important;
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: unset !important;
+  display: -webkit-box !important;
+  -webkit-line-clamp: 3 !important;
+  -webkit-box-orient: vertical !important;
+}
+#host04.est-live #ct153-live-feed .ct1544-ticker-btn {
+  font-size: 0.8rem !important;
+  font-weight: 800 !important;
+  padding: 7px 11px !important;
+  border-radius: 8px !important;
+  background: #1c2230 !important;
+  color: #e5ecf7 !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  flex-shrink: 0 !important;
+}
+
+/* 5. Alineación visual con camisetas en cancha + chips de rol + ventana de sustituibles abajo (Issue #5) */
+#host04 .ct1546-bench-visual {
+  display: flex !important;
+  flex-direction: column !important;
+  max-height: min(92dvh, 780px) !important;
+  background: #0e1118 !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  overflow: hidden !important;
+}
+#host04 .ct1546-lineup-scroll {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 8px 10px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  -webkit-overflow-scrolling: touch;
+}
+#host04 .ct1546-lineup-pitch {
+  position: relative;
+  border-radius: 12px;
+  padding: 10px 6px 8px;
+  background:
+    repeating-linear-gradient(180deg, #1f5c34 0 28px, #1b522e 28px 56px);
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+  box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 280px;
+  overflow: hidden;
+}
+#host04 .ct1546-pitch-lines {
+  position: absolute;
+  inset: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 6px;
+  pointer-events: none;
+}
+#host04 .ct1546-pitch-lines::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.22);
+}
+#host04 .ct1546-pitch-lines::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 58px;
+  height: 58px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+#host04 .ct1546-pitch-row {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: flex-start;
+  gap: 4px;
+}
+#host04 .ct1546-pitch-node {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 1px !important;
+  padding: 4px 3px !important;
+  min-width: 56px !important;
+  max-width: 78px !important;
+  min-height: 56px !important;
+  background: rgba(11, 14, 20, 0.48) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 9px !important;
+  color: #f6f9ff !important;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+}
+#host04 .ct1546-pitch-node.is-selected {
+  background: rgba(217, 178, 76, 0.26) !important;
+  border-color: #f3d77c !important;
+  box-shadow: 0 0 0 2px rgba(243, 215, 124, 0.45) !important;
+  transform: translateY(-2px);
+}
+#host04 .ct1546-pitch-node.is-queued {
+  opacity: 0.62;
+  border-style: dashed !important;
+}
+#host04 .ct1546-p-shirt {
+  position: relative;
+  width: 34px;
+  height: 31px;
+  display: block;
+}
+#host04 .ct1546-p-shirt svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.45));
+}
+#host04 .ct1546-p-cond {
+  position: absolute;
+  right: -7px;
+  bottom: -2px;
+  font-style: normal;
+  font-size: 0.58rem;
+  font-weight: 900;
+  padding: 1px 3px;
+  border-radius: 4px;
+  background: #0d121a;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  line-height: 1.1;
+}
+#host04 .ct1546-p-cond.is-hi { color: #5ef2a8; }
+#host04 .ct1546-p-cond.is-mid { color: #f3d77c; }
+#host04 .ct1546-p-cond.is-lo { color: #ff7b89; }
+#host04 .ct1546-p-name {
+  font-size: 0.68rem;
+  font-weight: 800;
+  line-height: 1.1;
+  max-width: 70px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+#host04 .ct1546-p-pos {
+  font-size: 0.58rem;
+  font-weight: 700;
+  color: #cdd8ea;
+  line-height: 1;
+}
+#host04 .ct1546-p-role {
+  font-style: normal;
+  font-size: 0.56rem;
+  font-weight: 800;
+  color: #161208;
+  background: #f3d77c;
+  padding: 1px 4px;
+  border-radius: 4px;
+  margin-top: 1px;
+  max-width: 68px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Barra directa de chips de rol */
+#host04 .ct1546-role-bar {
+  background: #141923;
+  border: 1px solid rgba(217, 178, 76, 0.36);
+  border-radius: 10px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+#host04 .ct1546-role-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+#host04 .ct1546-role-head b {
+  display: block;
+  font-size: 0.86rem;
+  color: #ffffff;
+}
+#host04 .ct1546-role-head small {
+  font-size: 0.72rem;
+  color: #9ba7ba;
+}
+#host04 .ct1546-role-hint {
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #f3d77c;
+}
+#host04 .ct1546-role-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+#host04 .ct1546-role-chip {
+  min-height: 36px !important;
+  min-width: 0 !important;
+  padding: 6px 11px !important;
+  border-radius: 999px !important;
+  background: #1c2333 !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  color: #e6eefb !important;
+  font-size: 0.76rem !important;
+  font-weight: 800 !important;
+  cursor: pointer;
+}
+#host04 .ct1546-role-chip.is-active {
+  background: linear-gradient(180deg, #f3d77c 0%, #d9b24c 60%, #b88a28 100%) !important;
+  color: #161208 !important;
+  border-color: #f3d77c !important;
+}
+
+/* Ventana inferior de sustituibles */
+#host04 .ct1546-bench-window-tray {
+  background: #121620;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: 8px;
+}
+#host04 .ct1546-tray-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+#host04 .ct1546-tray-head h4 {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #f3d77c;
+}
+#host04 .ct1546-tray-head small {
+  font-size: 0.7rem;
+  color: #9ba7ba;
+}
+#host04 .ct1546-sub-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+@media (min-width: 720px) {
+  #host04 .ct1546-sub-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+#host04 .ct1546-sub-card {
+  display: grid !important;
+  grid-template-columns: 30px minmax(0, 1fr) auto !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 6px 8px !important;
+  min-height: 46px !important;
+  background: #19202e !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-left: 3px solid #64748b !important;
+  border-radius: 8px !important;
+  color: #f4f7fc !important;
+  text-align: left !important;
+}
+#host04 .ct1546-sub-card.green { border-left-color: #46d99a !important; }
+#host04 .ct1546-sub-card.yellow { border-left-color: #d9b24c !important; }
+#host04 .ct1546-sub-card.red { border-left-color: #ef6475 !important; }
+#host04 .ct1546-sub-card[aria-pressed="true"] {
+  background: rgba(217, 178, 76, 0.22) !important;
+  border-color: #f3d77c !important;
+}
+#host04 .ct1546-sub-shirt svg {
+  width: 28px;
+  height: 26px;
+  display: block;
+}
+#host04 .ct1546-sub-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+#host04 .ct1546-sub-info b {
+  font-size: 0.76rem;
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#host04 .ct1546-sub-info small {
+  font-size: 0.66rem;
+  color: #9fb0c8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#host04 .ct1546-sub-cond {
+  font-size: 0.72rem;
+  font-weight: 900;
+  color: #d9e6f7;
+}
+
+
+/* ==================== R15.4.6 · Pulido final (A, C, D, E) ==================== */
+
+/* A. Botón activo en Base de datos en dorado metálico */
+#ct1545-db-selector .ct1545-db-pill.is-active {
+  background: linear-gradient(180deg, #f3d77c 0%, #d9b24c 58%, #b88a28 100%) !important;
+  color: #161208 !important;
+  border-color: #f3d77c !important;
+  font-weight: 900 !important;
+}
+
+/* C. Pestañas de Datos del partido (Cifras / Físico): cero verde lima */
+body #host04.est-live .est-tabs button[aria-pressed="true"] {
+  background: #1b202c !important;
+  color: #f3d77c !important;
+  border-color: rgba(217, 178, 76, 0.35) !important;
+  border-bottom: 2.5px solid #d9b24c !important;
+}
+
+/* D. Cancha de alineación: los 11 jugadores (incluido portero) 100% visibles sin recorte */
+#host04 .ct1546-lineup-pitch {
+  flex: 0 0 auto !important;
+  height: auto !important;
+  min-height: 295px !important;
+  padding: 8px 5px 10px !important;
+  gap: 5px !important;
+  overflow: hidden !important;
+}
+#host04 .ct1546-pitch-node {
+  min-height: 48px !important;
+  padding: 3px 3px !important;
+}
+#host04 .ct1546-p-shirt {
+  width: 30px !important;
+  height: 27px !important;
+}
